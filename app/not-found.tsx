@@ -5,6 +5,9 @@ import PageScene from '@/app/components/PageScene'
 import AppaFlight from '@/app/components/AppaFlight'
 import SpaceNotFoundScene from '@/app/components/SpaceNotFoundScene'
 import DuelScene from '@/app/components/DuelScene'
+import WmLayer from '@/app/components/watermarks/WmLayer'
+import WatermarkEngine from '@/app/components/watermarks/WatermarkEngine'
+import { NOT_FOUND } from '@/app/components/watermarks/presets'
 import { Signpost, Planet, Pine, Aurora, Nebula } from '@/app/components/scenery/illustrations'
 
 // no canonical: the 404 page must not inherit the home page's (it would tell search engines every missing URL is the home page)
@@ -13,7 +16,8 @@ export const metadata: Metadata = { title: 'Page not found', alternates: { canon
 /** 404 — told in both worlds: Nature has Appa and the gang taking a wrong turn (Sokka: "Appa Yip Yip!"); Space has Harry (on his Nimbus) and Luke either side of the signpost: "Is this Hogwarts?" / "No. Tatooine." — hence the headline, "Wrong galaxy. Wrong school." */
 export default function NotFound() {
   return (
-      <div className="nf-page">
+      <div className="nf-page wm-host" data-wm-zone="black">
+        <WmLayer bleed items={NOT_FOUND} />
         <div className="container nf-content">
           <ChapterBadge n="404" nature="Off the Trail" space="Off the Star Chart" natureNote="this path leads nowhere (we checked)" spaceNote="no such address in this galaxy" />
 
@@ -56,6 +60,7 @@ export default function NotFound() {
           <PageScene variant="contact" bandOnly />
           <DuelScene band />
         </div>
+        <WatermarkEngine page="404" />
       </div>
   )
 }

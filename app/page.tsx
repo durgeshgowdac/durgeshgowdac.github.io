@@ -13,6 +13,9 @@ import { CONTACT_SUBTEXT } from '@/app/lib/contacts'
 import JourneyStrip from '@/app/components/JourneyStrip'
 import DuelScene from '@/app/components/DuelScene'
 import TypedGreeting from '@/app/components/TypedGreeting'
+import WmLayer from '@/app/components/watermarks/WmLayer'
+import WatermarkEngine from '@/app/components/watermarks/WatermarkEngine'
+import { WORK_PROJECTS } from '@/app/components/watermarks/presets'
 
 export default function Home() {
 
@@ -150,7 +153,8 @@ export default function Home() {
              then badge → heading → search/filters → cards (cards on --bg inside the --card-bg frame) ── */}
         <section className="projects-section" id="projects">
           <div className="container">
-            <div className="about-section about-section--wide about-section--body">
+            <div className="about-section about-section--wide about-section--body wm-host">
+              <WmLayer items={WORK_PROJECTS} />
               <div className="card-art card-art--journey" aria-hidden="true">
                 <JourneyStrip />
               </div>
@@ -189,6 +193,7 @@ export default function Home() {
             <ContactLinks />
           </div>
         </section>
+        <WatermarkEngine page="work" />
       </>
   )
 }

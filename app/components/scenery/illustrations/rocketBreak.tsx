@@ -218,6 +218,21 @@ function Stage1Art() {
     )
 }
 
+/** stage 3 without its flame: the little bell (hidden in stage 2's top ring until it is let go), the tank, a band and the payload capsule that sits under the fairing */
+function Stage3Art() {
+    return (
+        <>
+            <path d={bellD(1.6, 3.6, -61, -55.5)} fill="var(--sc-door)" {...OUT} strokeWidth={1} />
+            <path d={bodyD(5.6, -71, -61)} fill="var(--sc-rocket)" {...OUT} />
+            <path d={shadeD(5.6, -71, -61)} {...SHADE} />
+            <path d="M-5.6 -66.4 H5.6 V-64.2 H-5.6 Z" fill="var(--sc-accent)" {...OUT} strokeWidth={0.9} />
+            {/* the payload capsule under the fairing */}
+            <path d="M-4.4 -71 L-2.2 -79 Q0 -81 2.2 -79 L4.4 -71 Z" fill="var(--sc-panel)" {...OUT} strokeWidth={1.1} />
+            <circle cx={0} cy={-75.4} r={1.7} fill="var(--sc-glass)" {...OUT} strokeWidth={0.9} />
+        </>
+    )
+}
+
 /** stage 2 without its flame: the big bell, tank, band, porthole and the ring on top */
 function Stage2Art() {
     return (
@@ -368,13 +383,7 @@ export function StagedRocket({ dur, ign, lift, sep1, sep2, fair, span = 0.11, st
             {/* ── stage 3 + payload: the small upper stage, its own little bell (hidden in stage 2's top ring until it is let go), never dropped ── */}
             <g>
                 <Flame y={-55.5} on={sep2 + relight} off={burnOut ?? 1.5} len={15} wid={2.4} vac grow={1.3} />
-                <path d={bellD(1.6, 3.6, -61, -55.5)} fill="var(--sc-door)" {...OUT} strokeWidth={1} />
-                <path d={bodyD(5.6, -71, -61)} fill="var(--sc-rocket)" {...OUT} />
-                <path d={shadeD(5.6, -71, -61)} {...SHADE} />
-                <path d="M-5.6 -66.4 H5.6 V-64.2 H-5.6 Z" fill="var(--sc-accent)" {...OUT} strokeWidth={0.9} />
-                {/* the payload capsule under the fairing */}
-                <path d="M-4.4 -71 L-2.2 -79 Q0 -81 2.2 -79 L4.4 -71 Z" fill="var(--sc-panel)" {...OUT} strokeWidth={1.1} />
-                <circle cx={0} cy={-75.4} r={1.7} fill="var(--sc-glass)" {...OUT} strokeWidth={0.9} />
+                <Stage3Art />
             </g>
             {/* ── the fairing, over the capsule, splits in two ── */}
             <Half side={-1} />
@@ -506,5 +515,108 @@ export function StagedDebris({ dur, sep1, sep2, fair, f1, f2, ff, off0, off1, pa
             {shards2.map(([x, y, ax, ay, sp], i) => <Shard key={`b${i}`} at={sep2} f={f2} x={x} y={y} ax={ax} ay={ay} spin={sp} i={i + 2} />)}
             </>}
         </g>
+    )
+}
+
+/** one half of the fairing for the docs sheet: closed (0) … open (1), held, or swinging open and shut on a loop. The hinge is the cone's base: the half moves out and turns outward. */
+function FairingHalf({ side, clipId, split, swing }: { side: -1 | 1; clipId: string; split: number; swing?: { dur: number; open: number; shut: number; ramp?: number } }) {
+    const OUT = 6, TURN = 13          // how far a half moves out, and how far it turns, when fully open
+    const art = <HalfArt side={side} clipId={clipId} />
+    if (!swing) return <g transform={`translate(${side * OUT * split} 0) rotate(${side * TURN * split})`}>{art}</g>
+    const { dur, open, shut, ramp = 0.8 } = swing
+    const keyTimes = [0, open, open + ramp, shut, shut + ramp, dur].map(v => Math.max(0, Math.min(1, v / dur)).toFixed(5)).join(';')
+    const common = { keyTimes, calcMode: 'spline' as const, keySplines: '0 0 1 1;0.35 0 0.55 1;0 0 1 1;0.35 0 0.55 1;0 0 1 1', dur: `${dur}s`, repeatCount: 'indefinite' as const }
+    return (
+        <g>
+            <animateTransform attributeName="transform" type="translate" values={`0 0;0 0;${side * OUT} 0;${side * OUT} 0;0 0;0 0`} {...common} />
+            <g>
+                <animateTransform attributeName="transform" type="rotate" values={`0;0;${side * TURN};${side * TURN};0;0`} {...common} />
+                {art}
+            </g>
+        </g>
+    )
+}
+
+/** a plume that switches on at `on` s and off at `off` s of a `dur` s loop: it blooms out of the nozzle (`bloom` s) and shrinks back into it (`taper` s) */
+function Ignition({ dur, on, off, bloom = 0.5, taper = 0.35, children }: { dur: number; on: number; off: number; bloom?: number; taper?: number; children: ReactNode }) {
+    const k = (...a: number[]) => a.map(v => Math.max(0, Math.min(1, v / dur)).toFixed(5)).join(';')
+    const loop = { dur: `${dur}s`, repeatCount: 'indefinite' as const }
+    return (
+        <g opacity={0}>
+            <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes={k(0, on, on + 0.25, off - taper * 0.6, off, dur)} {...loop} />
+            <g>
+                <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.15;1 0.15" keyTimes={k(0, off - taper, off, dur)} {...loop} />
+                <g>
+                    <animateTransform attributeName="transform" type="scale" values="1 0.2;1 0.2;1 1;1 1" keyTimes={k(0, on, on + bloom, dur)} {...loop} />
+                    {children}
+                </g>
+            </g>
+        </g>
+    )
+}
+
+/**
+ * <StagedRocketPart/>: ONE piece of the stack standing on its own, for the docs sheet (nothing on the site mounts it). The base of the piece sits at the origin
+ * and it grows up the −y axis, like every part. Everything stands still; only the exhaust can move.
+ *   full     the assembled stack, engines of stage 1 only (the plumes of stages 2 and 3 would sit behind the booster, and they light after it is gone)
+ *   s1       the booster: three engines, fins, interstage         (plumes: 28 / 40 / 28 long, the centre one longest; the outer pair shut down 0.3 s first)
+ *   s2       the middle stage: one big vacuum-optimised bell      (a wide, soft vacuum plume)
+ *   s3       the upper stage with the payload capsule on top      (a small vacuum plume)
+ *   fairing  the two nose-cone halves: `split` holds them at an opening (0 closed … 1 apart); `swing` opens and shuts them on a loop
+ * Exhaust: `lit` draws the plume as it looks at ignition and holds it; `burn` ({ dur, on, off } in seconds of a `dur` s loop) switches it on at `on` and off at `off` instead.
+ * Without either the engines are off. The pieces are the very same art <StagedRocket/> assembles, only moved so each one's base is at the origin.
+ */
+export function StagedRocketPart({ part, lit = false, burn, split = 0, swing, ...p }: PlaceProps & {
+    part: 'full' | 's1' | 's2' | 's3' | 'fairing'; lit?: boolean; burn?: { dur: number; on: number; off: number }
+    /** fairing: held at this opening, 0 = closed (the nose cone) … 1 = split apart */
+    split?: number
+    /** fairing: opens at `open` s (over `ramp` s), stays open, closes again from `shut` s, on a `dur` s loop */
+    swing?: { dur: number; open: number; shut: number; ramp?: number }
+}) {
+    const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+    const at = (y: number, node: ReactNode) => <g transform={`translate(0 ${y})`}>{node}</g>   // lift a stage's own base (its bell) down to the origin
+    // one engine's plume hanging from (x, y); `early` shuts it down that many seconds before the others
+    const plume = (len: number, wid: number, o: { x?: number; y?: number; vac?: boolean; early?: number } = {}) => {
+        if (!lit && !burn) return null
+        const body = <Plume len={len} wid={wid} vac={o.vac} embers={len > 15} />
+        return (
+            <g transform={`translate(${o.x ?? 0} ${o.y ?? 0})`}>
+                {burn ? <Ignition dur={burn.dur} on={burn.on} off={burn.off - (o.early ?? 0)} bloom={o.vac ? 1.0 : 0.5}>{body}</Ignition> : body}
+            </g>
+        )
+    }
+    const s1Plumes = (
+        <>
+            {plume(28, 2.3, { x: -5.2, early: 0.3 })}
+            {plume(40, 2.6)}
+            {plume(28, 2.3, { x: 5.2, early: 0.3 })}
+        </>
+    )
+    return (
+        <P {...p}>
+            {part === 'full' && (
+                <>
+                    <defs><FairClip id={`pf${uid}`} /></defs>
+                    <Stage3Art />
+                    <HalfArt side={-1} clipId={`pf${uid}`} />
+                    <HalfArt side={1} clipId={`pf${uid}`} />
+                    <Stage2Art />
+                    {s1Plumes}
+                    <Stage1Art />
+                </>
+            )}
+            {part === 's1' && (<>{s1Plumes}<Stage1Art /></>)}
+            {part === 's2' && at(32, <>{plume(26, 4.2, { y: -32, vac: true })}<Stage2Art /></>)}
+            {part === 's3' && at(55.5, <>{plume(15, 2.4, { y: -55.5, vac: true })}<Stage3Art /></>)}
+            {part === 'fairing' && (
+                <>
+                    <defs><FairClip id={`pf${uid}`} /></defs>
+                    {at(62, <>
+                        <FairingHalf side={-1} clipId={`pf${uid}`} split={split} swing={swing} />
+                        <FairingHalf side={1} clipId={`pf${uid}`} split={split} swing={swing} />
+                    </>)}
+                </>
+            )}
+        </P>
     )
 }

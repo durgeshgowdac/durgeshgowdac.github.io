@@ -12,19 +12,17 @@ import ProfileHalo from '@/app/components/ProfileHalo'
 import ProfileFlight from '@/app/components/ProfileFlight'
 import AboutCardIcon from '@/app/components/AboutCardIcon'
 import CardElementMarks from '@/app/components/CardElementMarks'
+import WmLayer from '@/app/components/watermarks/WmLayer'
+import WatermarkEngine from '@/app/components/watermarks/WatermarkEngine'
+import { ABOUT_HANDBOOK, ABOUT_PRESSURE, ABOUT_INSPIRATION, ABOUT_SPORTS } from '@/app/components/watermarks/presets'
 
 /** Renders "plain **strong** plain" — lets the strings in lib/about.ts flag the terms worth the eye (numbers, results). */
 function Rich({ text }: { text: string }) {
   return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>
 }
 
-/** Portrait sources, tried in order: the GitHub avatar first, then the local photo in public/, then the "DG" initials. */
-const PHOTO_SOURCES = ['https://avatars.githubusercontent.com/u/65192493?v=4', '/profile.jpeg']
-
 export default function AboutPage() {
-  const [photoIdx, setPhotoIdx] = useState(0)
-  const photoOk = photoIdx < PHOTO_SOURCES.length
-  const nextPhoto = () => setPhotoIdx(i => i + 1)
+  const [photoOk, setPhotoOk] = useState(true)
   const photoRef = useRef<HTMLImageElement>(null)
   const tlRefs    = useRef<(HTMLLIElement | null)[]>([])
   const skillRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -32,7 +30,7 @@ export default function AboutPage() {
   // the photo is hot-linked; if it failed before hydration, onError was missed, so check once mounted
   useEffect(() => {
     const i = photoRef.current
-    if (i && i.complete && i.naturalWidth === 0) nextPhoto()
+    if (i && i.complete && i.naturalWidth === 0) setPhotoOk(false)
   }, [])
 
   useEffect(() => {
@@ -109,21 +107,20 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="profile-col">
-                {/* Portrait: the GitHub avatar, falling back to public/avatar.jpeg if it doesn't load, then to the initials. */}
+                {/* Portrait: currently the GitHub avatar. To use a local photo, drop it in public/ and change only the src. */}
                 <div className="profile-frame">
                   <div className="profile-halo" aria-hidden="true" />
                   <ProfileHalo />
                   {photoOk ? (
                       <img
-                          key={photoIdx}
                           ref={photoRef}
-                          src={PHOTO_SOURCES[photoIdx]}
+                          src="https://avatars.githubusercontent.com/u/65192493?v=4"
                           alt="Durgesh Gowda C"
                           className="profile-img"
                           width={200}
                           height={256}
                           referrerPolicy="no-referrer"
-                          onError={nextPhoto}
+                          onError={() => setPhotoOk(false)}
                       />
                   ) : (
                       <div className="profile-img profile-fallback" role="img" aria-label="Durgesh Gowda C">DG</div>
@@ -146,7 +143,8 @@ export default function AboutPage() {
           {/* Chapter 01 — one seamless section, same construction as Inspiration and Sports below:
               strip scene → chapter badge → cards. The cards sit on --bg inside the --card-bg frame,
               and every gap between them is the same --about-gap. */}
-          <section className="about-section about-section--wide about-section--body">
+          <section className="about-section about-section--wide about-section--body wm-host">
+            <WmLayer items={ABOUT_HANDBOOK} />
             <AboutStripScene kind="catch" wide />
             <ChapterBadge
                 n="01"
@@ -337,15 +335,16 @@ export default function AboutPage() {
           </section>
 
           {/* Hackathons — building against the clock, a chapter of its own (it used to be a card in the Handbook).
-              The strip is HackathonScene.tsx: Nature "Four Elements, One Deadline" (Avatar) / Space "Hyperdrive Spooling" (Star Wars). */}
-          <section className="about-section about-section--wide">
+              The strip is HackathonScene.tsx: Nature "Four Elements, One Deadline" (Avatar) / Space "Portal Under Pressure" (Gravity Falls). */}
+          <section className="about-section about-section--wide wm-host">
+            <WmLayer items={ABOUT_PRESSURE} />
             <AboutStripScene kind="hackathons" wide />
             <ChapterBadge
                 n="02"
                 nature="Four Elements, One Deadline"
-                space="Hyperdrive Spooling"
+                space="Portal Under Pressure"
                 natureNote="a plan, a bug, a deadline, a launch"
-                spaceNote="a plan, a bug, a deadline, a launch"
+                spaceNote="a plan, a bug, a deadline, a portal"
             />
             <h2>Building Under Pressure</h2>
             <p className="inspo-intro">
@@ -383,7 +382,8 @@ export default function AboutPage() {
 
           {/* Inspiration — deliberately not exhaustive; a starting shelf
               across build-it-that-works, AI/ML, and hard science. */}
-          <section className="about-section about-section--wide">
+          <section className="about-section about-section--wide wm-host" data-wm-zone="black">
+            <WmLayer items={ABOUT_INSPIRATION} />
             <AboutStripScene kind="sky" wide />
             <ChapterBadge
                 n="03"
@@ -411,7 +411,8 @@ export default function AboutPage() {
 
           {/* Sports — discipline off the keyboard, on purpose kept apart
               from the technical Skills column. */}
-          <section className="about-section about-section--wide">
+          <section className="about-section about-section--wide wm-host">
+            <WmLayer items={ABOUT_SPORTS} />
             <AboutStripScene kind="sports" wide />
             <ChapterBadge
                 n="04"
@@ -454,6 +455,7 @@ export default function AboutPage() {
             <ContactLinks />
           </div>
         </section>
+        <WatermarkEngine page="about" />
       </>
   )
 }

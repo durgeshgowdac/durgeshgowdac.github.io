@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react'
 import { NATURE, SPACE } from '@/app/components/CardElementMarks'
+import { NatureCenterMark } from '@/app/components/CenterMarks'
+import SpinnerOwl from '@/app/components/SpinnerOwl'
 import '@/app/styles/element-marks.css'
 
 /**
- * The loading indicator: the same four marks as the hackathon cards, riding a slowly turning ring and staying upright as they go.
- * Nature shows the four Avatar elements, Space the four Star Wars emblems, crossfaded with the theme like every other scene.
+ * The loading indicator: the same four marks as the hackathon cards, riding a slowly turning ring and staying upright as they go,
+ * with one big mark held still at the centre of the ring (Nature: the combined Avatar element mark; Space: the owl, see SpinnerOwl, which sits outside the turning ring).
+ * Nature shows the four Avatar elements, Space the four Owl House glyphs, crossfaded with the theme like every other scene.
  * Announced to screen readers as a polite status; the caption stays visible, so it still reads as "loading" when motion is reduced.
  */
 export default function ElementSpinner({ label = 'Loading' }: { label?: string }) {
@@ -22,6 +25,10 @@ export default function ElementSpinner({ label = 'Loading' }: { label?: string }
                     </div>
                 ))}
             </div>
+            <div className="element-spinner-center" aria-hidden="true">
+                <div className="element-spinner-core scene-nature"><NatureCenterMark /></div>
+            </div>
+            <SpinnerOwl />
             <span className="element-spinner-label">{label}</span>
         </div>
     )

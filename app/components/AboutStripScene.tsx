@@ -5,7 +5,7 @@ import { useScenePlayback } from '@/app/components/useScenePlayback'
 import { useRef, type CSSProperties, type ReactNode } from 'react'
 import {
     P, L, Fox, Deer, Alien, Astronaut, Bird, Cloud as SkyCloud, Pine, RoundTree, Sparkle, Moon, Asteroid, Crater,
-    Stars, Nebula, Planet, Comet, Lander, Flag, Satellite, Aurora, Flower, Volleyball, Net, Ash, Pikachu, Ball, Snorlax, Boulder, Rock, Cairn, Fern, Mushrooms, Butterfly, MistBand, ashGrip, ASH_BODY, GLOW, BALL_RED, BALL_RED_DK, BALL_RED_LT, type AshAnim,
+    Stars, Nebula, Planet, Comet, Lander, Flag, Satellite, Aurora, Flower, Volleyball, Net, Ash, Pikachu, Ball, Snorlax, Boulder, Rock, Cairn, Fern, Mushrooms, Butterfly, MistBand, LimbGlow, ashGrip, ASH_BODY, GLOW, BALL_RED, BALL_RED_DK, BALL_RED_LT, type AshAnim,
 } from '@/app/components/scenery/illustrations'
 import { useReducedMotion } from '@/app/components/useReducedMotion'
 import QuidditchScene from '@/app/components/QuidditchScene'
@@ -20,10 +20,11 @@ import CricketShot, { SHOT } from '@/app/components/CricketShot'
  *   sky      Inspiration   fireflies in a canopy  ↔  a constellation of eight stars
  *   sports   Sports        fox v deer, volleyball  ↔  astronaut v alien, low-gravity volleyball
  *            plus cricket stumps and a Taekwondo kicker (rabbit ↔ robot) breaking a board — one scene per sport card
- *   hackathons  Ch.02 header (HackathonScene.tsx, drawn in the full 780 × 150 frame like `catch`) — Nature: "Four Elements, One Deadline" (the
- *            Avatar cast, a setting sun, four crates to Appa) ↔ Space: "Hyperdrive Spooling" (a repair dock, a charging hyperdrive, the jump)
- *   catch    Ch.01 header — Nature: Ash (a boy, mouse on his shoulder) walks up to the fox, says his line, throws a ball and
- *            a red blob of light wraps the fox and draws it into the ball
+ *   hackathons  Ch.02 header (HackathonScene.tsx, drawn in the full 780 × 150 frame like `catch`) — Nature: "Four Elements, One Deadline" (the Avatar
+ *            cast: Sokka's blueprint, Katara v Zuko, Iroh and his tea, Toph's boulder, Aang in the Avatar State) ↔ Space: "Portal Under Pressure" (Gravity Falls:
+ *            the Universe Portal charges while Bill Cipher, the deadline, closes in; Ford steps out)
+ *   catch    Ch.01 header — Nature: Ash (Pikachu on his shoulder) walks up to a sleeping Snorlax, says his line, throws a Poké Ball and
+ *            a red blob of light wraps Snorlax and draws him into the ball
  *            Space: Harry's Snitch chase over a far-off Quidditch match (QuidditchScene.tsx) — one 16 s loop
  */
 export type ArtKind = 'sky' | 'sports' | 'catch' | 'hackathons'
@@ -43,6 +44,89 @@ function Hills({ wide = false, dy = 0, edge = false }: { wide?: boolean; dy?: nu
             <path d={RIDGE_MID} className="sc-mid" />
             {edge && <path d={RIDGE_EDGE} {...L} strokeWidth={1} opacity={0.75} vectorEffect="non-scaling-stroke" />}
             <path d={RIDGE_MID} {...L} strokeWidth={1} opacity={0.4} vectorEffect="non-scaling-stroke" />
+        </g>
+    )
+}
+
+/* ───────── Inspiration strip, Space: the lunar ground ─────────
+ * Everything below is drawn in the strip's 780-wide lifted frame, on top of the two ridges (<Hills/>): a soft glow along the far crest, a rim-lit terrace in front of
+ * the middle ridge, fine regolith speckle, craters with a lit far rim and a dark floor (small and faint up the slope, big and crisp at the bottom: depth),
+ * two-tone boulders in clusters, a pair of rover tracks and a few footprints between the lander and the flag. */
+const MOON_ROCK = 'color-mix(in srgb, var(--sc-line) 24%, var(--sc-near))'
+const GROUND_SCALE = `scale(${780 / 360} 1) translate(0 -6)`   // the same transform <Hills wide dy={-6}/> draws the ridges with
+
+function MoonRock({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number; flip?: boolean }) {
+    return (
+        <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+            <ellipse cx={1.5} cy={0.5} rx={10} ry={1.7} className="sc-shade" />
+            <path d="M-8 0 L-9.4 -4.6 L-4.4 -8.8 L3 -9.4 L8 -5.2 L9.4 0 Z" fill={MOON_ROCK} stroke="currentColor" strokeWidth={0.9} strokeLinejoin="round" />
+            <path d="M-4.4 -8.8 L3 -9.4 L8 -5.2 L1 -5.8 Z" fill="var(--scene-glow)" opacity={0.2} />
+            <path d="M3 -9.4 L8 -5.2 L9.4 0 L2.2 0 L4.2 -5.4 Z" className="sc-shade" />
+            <path d="M-4.6 -5 L-2.4 -2" {...L} strokeWidth={0.6} opacity={0.4} />
+        </g>
+    )
+}
+
+function Pit({ x, y, w, o = 1 }: { x: number; y: number; w: number; o?: number }) {
+    const rx = w / 2, ry = w / 9
+    return (
+        <g transform={`translate(${x} ${y})`} opacity={o}>
+            <ellipse rx={rx} ry={ry} fill="var(--sc-far)" />
+            <ellipse cy={ry * 0.3} rx={rx * 0.8} ry={ry * 0.62} className="sc-shade" />
+            <path d={`M${-rx} 0 A${rx} ${ry} 0 0 1 ${rx} 0`} fill="none" stroke="var(--scene-glow)" strokeWidth={0.8} opacity={0.38} />
+            <path d={`M${-rx} 0 A${rx} ${ry} 0 0 0 ${rx} 0`} {...L} strokeWidth={0.9} opacity={0.55} />
+        </g>
+    )
+}
+
+/** deterministic regolith speckle: short dashes and dots scattered over a band of ground */
+function Speckle({ y0, y1, n, seed }: { y0: number; y1: number; n: number; seed: number }) {
+    let t = seed
+    const rnd = () => ((t = (Math.imul(t, 1664525) + 1013904223) >>> 0) / 4294967296)
+    const bits = Array.from({ length: n }, () => {
+        const x = Math.round(rnd() * 780), y = Math.round((y0 + rnd() * (y1 - y0)) * 10) / 10, w = 1 + Math.round(rnd() * 20) / 10, dash = rnd() > 0.45
+        return dash ? `M${x} ${y} h${w}` : `M${x} ${y} h0.1`
+    })
+    return <path d={bits.join(' ')} {...L} strokeWidth={0.9} strokeLinecap="round" opacity={0.3} />
+}
+
+function LunarGround() {
+    const terrace = 'M0 88 C90 80 210 92 330 86 S560 80 680 87 S760 85 780 84'
+    return (
+        <g>
+            {/* the terrace in front of the middle ridge, with a lit rim */}
+            <path d={`${terrace} V100 H0 Z`} className="sc-near" />
+            <path d={terrace} transform="translate(0 -0.8)" fill="none" stroke="var(--scene-glow)" strokeWidth={0.8} opacity={0.2} />
+            <path d={terrace} {...L} strokeWidth={0.9} opacity={0.5} />
+            <Speckle y0={74} y1={86} n={34} seed={11} />
+            <Speckle y0={90} y1={99} n={52} seed={23} />
+            {/* craters: faint and small up the slope, big and crisp at the bottom */}
+            <Pit x={330} y={82} w={22} o={0.7} />
+            <Pit x={520} y={79} w={18} o={0.6} />
+            <Pit x={90} y={95} w={54} />
+            <Pit x={232} y={97.5} w={34} />
+            <Pit x={420} y={96.5} w={66} />
+            <Pit x={690} y={94} w={48} />
+            {/* boulders in clusters, the far ones small and pale */}
+            <MoonRock x={210} y={84} s={0.35} />
+            <MoonRock x={390} y={81} s={0.3} flip />
+            <MoonRock x={600} y={80} s={0.3} />
+            <MoonRock x={720} y={84} s={0.35} flip />
+            <MoonRock x={150} y={96} s={0.9} />
+            <MoonRock x={167} y={98} s={0.52} flip />
+            <MoonRock x={300} y={97} s={0.78} />
+            <MoonRock x={331} y={95} s={0.46} flip />
+            <MoonRock x={486} y={98} s={1} flip />
+            <MoonRock x={506} y={95.5} s={0.58} />
+            <MoonRock x={634} y={96} s={0.8} />
+            <MoonRock x={752} y={97} s={1.05} flip />
+            <MoonRock x={772} y={94.5} s={0.55} />
+            {/* the rover's tracks, rolling in from the left, and a few footprints between the lander and the flag */}
+            <path d="M118 96.4 C200 90.6 292 95.6 372 91.6 M118 99 C200 93.2 292 98.2 372 94.2" {...L} strokeWidth={0.9} strokeDasharray="1.6 2.6" strokeLinecap="round" opacity={0.36} />
+            <path d="M564 96.4 h3 M571 97.4 h3 M578 96.4 h3 M585 97.4 h3 M592 96.4 h3" {...L} strokeWidth={1.3} strokeLinecap="round" opacity={0.38} />
+            {/* the lander and the flag cast their shadows */}
+            <ellipse cx={562} cy={90.6} rx={25} ry={2.4} className="sc-shade" />
+            <ellipse cx={603} cy={90.4} rx={9} ry={1.1} className="sc-shade" />
         </g>
     )
 }
@@ -79,8 +163,10 @@ const SKY_BIG_TREES: ['p' | 'r', number, number, number][] = [
 /** sky furniture for the Inspiration strip (Nature) — in the strip's lifted frame, so y < 0 is the headroom above the ridge.
  *  A cloud spans x −34…42 and y −27…0 (× s) and drifts 38 × s to the right, so every top stays ≥ 16 below the strip's top edge and every drifted right edge inside 780. */
 const SKY_CLOUDS: [number, number, number, number, string][] = [
-    [90, -14, 0.62, 0.9, ''], [230, -8, 0.42, 0.8, 'scene-cloud--b'], [360, -14, 0.68, 0.9, ''],
-    [520, -12, 0.5, 0.8, 'scene-cloud--b'], [640, -16, 0.55, 0.85, ''], [740, -8, 0.38, 0.75, 'scene-cloud--b'],
+    // eight clouds, alternating big and small and staggered in height; each one's swept range (x − 34s … x + 80s once it has drifted) keeps ≥ 12 clear of its
+    // neighbours and of the three birds (x ≈ 178–215 and 572–590, y ≈ −29…−8), and its top stays ≥ 16 under the strip's edge
+    [38, -12, 0.5, 0.9, ''], [128, -20, 0.36, 0.8, 'scene-cloud--b'], [262, -14, 0.64, 0.9, ''], [352, -22, 0.34, 0.8, 'scene-cloud--b'],
+    [440, -12, 0.54, 0.9, ''], [528, -8, 0.4, 0.8, 'scene-cloud--b'], [650, -16, 0.6, 0.85, ''], [738, -20, 0.34, 0.75, 'scene-cloud--b'],
 ]
 const SKY_FLOWERS: [number, number, number][] = [[46, 97, 0.34], [128, 98, 0.46], [214, 96, 0.3], [296, 98, 0.4], [372, 97, 0.34], [418, 98, 0.5], [506, 97, 0.3], [588, 98, 0.44], [668, 97, 0.34], [734, 98, 0.4]]
 function SkyTrees() {
@@ -212,6 +298,8 @@ function Player({ x, dir = 1, space = false, children }: { x: number; dir?: 1 | 
  *  knee, snaps a front kick through a wooden board in a stand, and the two halves fly apart before a fresh board
  *  fades back in. Drawn facing right with its feet on y = 0 (placed by translate); every limb is its own group so
  *  CSS can swing it about its joint — see the .tk-* rules in globals.css. */
+const BELT = '#202028'        // black belt: a fixed near-black, so it stays a black belt on the light and the dark theme (the outline still reads on dark)
+const BELT_GOLD = '#e0b64a'
 function Kicker({ x, s = 1.08, space = false }: { x: number; s?: number; space?: boolean }) {
     const stroke = { stroke: 'currentColor', strokeWidth: 1.3 }
     return (
@@ -231,11 +319,15 @@ function Kicker({ x, s = 1.08, space = false }: { x: number; s?: number; space?:
                         <path d="M0 0 V10" {...L} strokeWidth={2.5} />
                         <g transform="translate(0 10)"><g className="tk-shin"><path d="M0 0 V10 M0 10 H5" {...L} strokeWidth={2.5} /></g></g>
                     </g></g>
-                    {/* dobok, collar, black belt with its two tails */}
+                    {/* dobok and collar, then the black belt as it is tied in taekwondo: a band wrapped round the waist, a flat knot at the front and two tails of
+                        unequal length hanging from it, each ending in a gold bar */}
                     <rect x={-6} y={-41} width={12} height={22} rx={4} className="sc-cloud" {...stroke} />
                     <path d="M-2.4 -41 L1.5 -33 L5 -41" {...L} strokeWidth={0.9} opacity={0.7} />
-                    <rect x={-6.4} y={-29} width={12.8} height={3.6} rx={1} className="sc-accent" {...stroke} strokeWidth={1} />
-                    <path d="M3 -25.4 L2.2 -19 M5 -25.4 L6.6 -19.5" {...L} strokeWidth={1.5} />
+                    <path d="M1.4 -25 L-0.4 -16.8 L2.4 -16.4 L4 -24.8 Z" fill={BELT} {...stroke} strokeWidth={0.9} strokeLinejoin="round" />
+                    <path d="M3.6 -24.8 L6 -18.6 L8.6 -19.6 L6 -25.2 Z" fill={BELT} {...stroke} strokeWidth={0.9} strokeLinejoin="round" />
+                    <path d="M-0.1 -18.4 L2.7 -18 M5.4 -20.5 L8.2 -20.2" stroke={BELT_GOLD} strokeWidth={1} strokeLinecap="round" fill="none" />
+                    <path d="M-6.2 -28.6 Q0 -26.9 6.2 -28.6 V-25 Q0 -23.3 -6.2 -25 Z" fill={BELT} {...stroke} strokeWidth={1} strokeLinejoin="round" />
+                    <rect x={1.2} y={-29.2} width={4.6} height={4.8} rx={1.2} fill={BELT} {...stroke} strokeWidth={1} />
                     <g transform="translate(2 -37)"><g className="tk-arm tk-arm--f"><path d="M0 0 L6 3 L11 -2" {...L} strokeWidth={2.6} /></g></g>
                     {space ? (
                         <>
@@ -908,12 +1000,10 @@ export default function AboutStripScene({ kind, wide = false, float = false, foo
                                 <Sparkle x={300} y={-26} delay={0.5} s={0.8} />
                                 <Sparkle x={560} y={-10} delay={1.2} s={0.7} />
                                 {/* the ground, pulled well up so the sky below the stars is not empty; a strip of near ground fills the bottom edge */}
+                                <g transform={GROUND_SCALE}><LimbGlow d={RIDGE_EDGE} /></g>
                                 <rect x={0} y={80} width={780} height={30} className="sc-mid" />
                                 <Hills wide={wide} dy={-6} edge />
-                                <Crater x={90} y={96} w={46} o={0.7} />
-                                <Crater x={420} y={98} w={60} o={0.7} />
-                                <Crater x={690} y={94} w={40} o={0.7} />
-                                <Asteroid x={250} y={92} s={0.7} o={0.7} />
+                                <LunarGround />
                                 <Lander x={560} y={90} s={0.8} />
                                 <Flag x={600} y={90} s={0.7} />
                             </>

@@ -1,0 +1,202 @@
+{
+ "marks": {
+  "crt": {
+   "name": "CRT monitor",
+   "what": "A CRT monitor with a blinking prompt on its screen.",
+   "action": "Always visible. The prompt blinks; nothing to click."
+  },
+  "bug": {
+   "name": "The bug",
+   "what": "A beetle hiding in the margin, invisible until the pointer comes near.",
+   "action": "Hover: its outline fades in and the cursor becomes a magnifying glass. Click: you catch it (a green bug under a magnifier) and a quip prints underneath; click again for the next of six quips."
+  },
+  "semicolon": {
+   "name": "Haloed semicolon",
+   "what": "A semicolon with a halo and two sparkles.",
+   "action": "Hidden. Hover the scrolling tech marquee and it fades in."
+  },
+  "teapot": {
+   "name": "HTTP 418",
+   "what": "A teapot with the status code 418 on its belly.",
+   "action": "Hidden. Hover the Projects heading and it appears: a teapot that refuses to brew coffee."
+  },
+  "stamp": {
+   "name": "“Works on my machine” stamp",
+   "what": "A dashed rubber stamp reading “works on my machine”, on its handle.",
+   "action": "Hover a project card (or an About card) and any stamp level with it thumps down. A real Ctrl+C anywhere on the page thumps every stamp at once."
+  },
+  "keycap": {
+   "name": "Ctrl+Z keycap",
+   "what": "The Ctrl + Z key, captioned “Handle with care: no coming back.”",
+   "action": "Click it, or press Ctrl+Z: it undoes everything you have uncovered on the page (revealed doodles hide, the logo puzzle scatters, the found-count returns to 0). Ctrl+Shift+Z brings it all back."
+  },
+  "keyc": {
+   "name": "Ctrl+C keycap",
+   "what": "The Ctrl + C key.",
+   "action": "Click it, or really copy something: the key presses and a “works on my machine” stamp thumps over it for 2.8 s."
+  },
+  "keyv": {
+   "name": "Ctrl+V keycap",
+   "what": "The Ctrl + V key.",
+   "action": "Click it, or really paste something: the key presses and the same stamp thumps over it for 2.8 s."
+  },
+  "duck": {
+   "name": "Debug duck",
+   "what": "A rubber duck in headphones.",
+   "action": "Click: nerd glasses, taped up in the middle, go on. Click again and they come off."
+  },
+  "leaf": {
+   "name": "Leaf",
+   "what": "A leaf: a pointed blade with a midrib, side veins and a short curved stem.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "rubik": {
+   "name": "Rubik’s cube",
+   "what": "A Rubik’s cube.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "puzzle": {
+   "name": "Logo jigsaw",
+   "what": "One jigsaw piece, standing in for the site’s own dg + fox logo, which is cut into four pieces and scattered down the gutter.",
+   "action": "Drag the pieces together, anywhere, within a small tolerance: they lock into the whole logo. Dragging a piece of the solved logo moves all of it; double-click it, or press Ctrl+Z, to scatter it again."
+  },
+  "sticky": {
+   "name": "TODO: sleep",
+   "what": "A sticky note with three dots where the text should be.",
+   "action": "Hover: the text flips down line by line like a desk calendar (“TODO:” then “sleep”) and flips back up when you leave."
+  },
+  "pizza": {
+   "name": "Pizza and battery",
+   "what": "A pizza slice beside a flat red battery (it used to be an energy drink).",
+   "action": "Click the slice: the battery charges red, then yellow, then green, and drains again after about 4.4 s."
+  },
+  "cup": {
+   "name": "“milk” cup",
+   "what": "A takeaway coffee cup with the single word “milk” printed on it.",
+   "action": "Hidden. Type “milk” anywhere on the page (not in a field) and it appears with “Holy-Cow! Moo!”."
+  },
+  "notebook": {
+   "name": "Notebook",
+   "what": "A notebook with a margin doodle and a coffee ring.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "letter": {
+   "name": "Wax-sealed letter",
+   "what": "A letter with a wax seal.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "screwdriver": {
+   "name": "Screwdriver and loose screw",
+   "what": "A screwdriver with the screw that came loose.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "walkman": {
+   "name": "Walkman",
+   "what": "A walkman with wired headphones: both earpieces hang above the player and their cables meet in a plug on top of it.",
+   "action": "Shown from the start. Type “play”: the cassette keeps turning and musical notes drift out; type “pause” to stop it."
+  },
+  "gameboy": {
+   "name": "Game Boy",
+   "what": "A handheld console with a screen and a D-pad.",
+   "action": "Hidden. Type the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) and it appears beside the Konami cue, and stays."
+  },
+  "coconut": {
+   "name": "Tender coconut",
+   "what": "A tender coconut: green husk, a faceted pale cap and a bent blue straw.",
+   "action": "Every click squirts coconut water out of the straw (1.9 s)."
+  },
+  "tent": {
+   "name": "Tent",
+   "what": "The camping tent, reused from the scenery.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "paw": {
+   "name": "Appa’s paw print",
+   "what": "One muddy paw print: Appa’s, left behind in Ba Sing Se when the Dai Li took him (“Appa’s Lost Days”).",
+   "action": "Click: the other five prints appear, so all six feet are there (three left, three right), set the way a six-legged bison would leave them. Caption: “6 legs, 0 Appa. One muddy print in Ba Sing Se. Find him, gang!”"
+  },
+  "telescope": {
+   "name": "Telescope",
+   "what": "A telescope on a tripod, with one star.",
+   "action": "Always visible. A purely decorative doodle."
+  },
+  "atom": {
+   "name": "Atom",
+   "what": "An atom: three orbits and one electron in the warm colour.",
+   "action": "Click it: the Feynman diagram elsewhere on the page draws itself (and click again to hide it)."
+  },
+  "box": {
+   "name": "Schrödinger’s box",
+   "what": "A box with a question mark on it.",
+   "action": "Hover: the cat peeks out (“Alive? Dead? Click to look.”). Click: the cat is snipped into view for about 3.2 s, alive the first time and dead the next, alive again after that. The dead cat has X eyes, and the ? turns into a skull, or, the time after, a poison bottle. Each look comes with a different quip."
+  },
+  "feynman": {
+   "name": "Feynman diagram",
+   "what": "A Feynman diagram, drawn as plain strokes.",
+   "action": "Hidden. It draws itself, stroke by stroke, when you click the atom."
+  },
+  "glider": {
+   "name": "Aang’s glider",
+   "what": "Aang’s glider, the same open glider as in the scenery art, resting tipped to the right.",
+   "action": "Click: a dotted figure-8 appears, the glider flies it (turning to face the way it is going) over 5.2 s, the path fades, and it lands back in its place. Clicks during the flight are ignored."
+  },
+  "firenation": {
+   "name": "Fire Nation emblem",
+   "what": "A round dark-rimmed disc holding the Fire Nation symbol traced from a reference image: a tall central flame and two thinner flames rising out of a deep bowl, split by two gaps, the right one ending in a small curl, in flame orange.",
+   "action": "Click: the emblem burns for 3.6 s: a ring of layered flames (red, orange, yellow) all the way round it, tallest at the top, each swaying from its base; sparks lift off and a dotted golden ribbon curls up above it all."
+  },
+  "earthkingdom": {
+   "name": "Earth Kingdom emblem",
+   "what": "A thin gold rim round a dark olive disc, a rounded olive-gold square holding a dark circle, and a small rounded square at the centre.",
+   "action": "Click: the emblem stomps for 4.2 s. Cracks run out across the ground all round it, faceted rocks burst up from behind it like earthbending, loose chunks lift off and hang in the air, dust puffs out, then it all settles back."
+  },
+  "airnomads": {
+   "name": "Air Nomads emblem",
+   "what": "A round silver-rimmed disc of slate blue with the pale Air Nomads swirl: one spiral arm winding in from a thin tip to a round centre, the dark arm ending in a small hook.",
+   "action": "Click: the swirl spins a full turn for 3.4 s while the emblem lifts and settles, wind streaks sweep round it one after another and little puffs of air blow outwards."
+  },
+  "watertribe": {
+   "name": "Water Tribe emblem",
+   "what": "A round disc of soft blue inside a navy ring and a thin light-blue rim; a navy circle (cut off by the ring on the right) holding three waves, and the crescent it leaves on the left.",
+   "action": "Click: the waves flow sideways for 3 s, the emblem squashes like a splash, ripples spread out round it and droplets leap off and fall back."
+  },
+  "footprints": {
+   "name": "Marauder’s Map footprints",
+   "what": "Footprints along a dotted path.",
+   "action": "Hidden. Type “mischief” and the footprints walk in, one step at a time, with “I solemnly swear that I am up to no good”."
+  },
+  "bill": {
+   "name": "Bill Cipher",
+   "what": "The Gravity Falls triangle: top hat, bow tie, cane, one eye, in a soft glow.",
+   "action": "Lives in the dark. Inside the Inspiration section the cursor is a torch; the lit doodles only show where the beam falls."
+  },
+  "konami": {
+   "name": "Konami cue",
+   "what": "The ten Konami-code keycaps: ↑ ↑ ↓ ↓ ← → ← → B A.",
+   "action": "Click: the caption lights up. Typing the code reveals the Game Boy beside it."
+  },
+  "question": {
+   "name": "Question mark",
+   "what": "A question mark with a sparkle.",
+   "action": "Lives in the dark, like Bill: only the torch’s beam lights it."
+  }
+ },
+ "cursors": {
+  "torch": {
+   "name": "The torch cursor",
+   "what": "A flashlight with a lens and a hint of beam, in place of the pointer.",
+   "action": "Move across the Inspiration (blacklight) section on a desktop with a mouse: the cursor becomes a torch and lights the hidden doodles near it, whole, fading out over about 130 px."
+  },
+  "lens": {
+   "name": "The magnifier cursor",
+   "what": "A magnifying glass, in place of the pointer.",
+   "action": "Shown while the pointer is over the bug: hover and the cursor becomes a magnifier."
+  }
+ },
+ "files": {
+  "firenation": "fire-nation",
+  "earthkingdom": "earth-kingdom",
+  "airnomads": "air-nomads",
+  "watertribe": "water-tribe"
+ }
+}

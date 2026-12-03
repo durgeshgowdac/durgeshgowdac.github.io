@@ -1,6 +1,7 @@
 /** Aang meditating, and the rock he sits on (Nature hero). */
 import type { ReactNode } from 'react'
-import { AV_ARROW, AV_ORANGE, AV_SKIN, AV_YELLOW } from './avatarPalette'
+import { AangShawl, AangSleeve, AangTunic, AV_PANTS, AV_RED_BOOT } from './aangClothes'
+import { AV_ARROW, AV_SKIN } from './avatarPalette'
 import { DOT, F, L, Limb, P, SHADE, type PlaceProps } from './core'
 
 const ROCK = 'color-mix(in srgb, var(--sc-line) 14%, var(--sc-cloud))'
@@ -67,28 +68,21 @@ export function AangMeditate({ animate = true, dur = 10, delay = 0, ...p }: Plac
                 </g>
             )}
 
-            {/* crossed legs: baggy orange trousers, the shins crossing in front, bare feet with their arrows */}
-            <path d="M-21 -3.5 C-22.4 -10 -14 -13.4 -6 -12.4 L6 -12.4 C14 -13.4 22.4 -10 21 -3.5 C14 1.4 -14 1.4 -21 -3.5 Z" {...F} fill={AV_ORANGE} />
+            {/* crossed legs: brown trousers, the shins crossing in front, the tall red-orange boots at their ends */}
+            <path d="M-21 -3.5 C-22.4 -10 -14 -13.4 -6 -12.4 L6 -12.4 C14 -13.4 22.4 -10 21 -3.5 C14 1.4 -14 1.4 -21 -3.5 Z" {...F} fill={AV_PANTS} />
             <path d="M6 -12.4 C14 -13.4 22.4 -10 21 -3.5 C17 -1.4 11 -0.4 5 0 C8 -4 8 -8 6 -12.4 Z" {...SHADE} />
-            <Limb d="M-17 -6 L5.2 -2.4" w={6.2} fill={AV_ORANGE} />
-            <Limb d="M17 -6 L-5.2 -3" w={6.2} fill={AV_ORANGE} />
-            <ellipse cx={-6.5} cy={-1.8} rx={3.8} ry={1.9} {...F} fill={AV_SKIN} strokeWidth={1.1} />
-            <ellipse cx={6.5} cy={-1.8} rx={3.8} ry={1.9} {...F} fill={AV_SKIN} strokeWidth={1.1} />
-            <path d={`${footArrow(-1)} ${footArrow(1)}`} fill={AV_ARROW} stroke="none" />
+            <Limb d="M-17 -6 L5.2 -2.4" w={6.2} fill={AV_PANTS} />
+            <Limb d="M17 -6 L-5.2 -3" w={6.2} fill={AV_PANTS} />
+            <path d="M-5 -6 L-9 -1.4 L-4 1 L3.4 -0.4 L5.4 -4.4 Z" {...F} fill={AV_RED_BOOT} strokeWidth={1.1} strokeLinejoin="round" />
+            <path d="M5 -6.4 L9 -1.4 L4 1 L-3.4 -0.4 L-5.4 -4.4 Z" {...F} fill={AV_RED_BOOT} strokeWidth={1.1} strokeLinejoin="round" />
 
-            {/* yellow tunic, orange sash and the shawl across the chest */}
-            <path d="M-7 -29 Q0 -32.4 7 -29 L8.2 -10 Q0 -6.6 -8.2 -10 Z" {...F} fill={AV_YELLOW} />
-            <path d="M3 -30.6 Q5.4 -30.2 7 -29 L8.2 -10 Q5 -8.6 3.4 -8.6 Z" {...SHADE} />
-            <path d="M-8.4 -13.4 Q0 -10 8.4 -13.4 L8 -9.6 Q0 -6.2 -8 -9.6 Z" {...F} fill={AV_ORANGE} strokeWidth={1.1} />
-            <Limb d="M-5.6 -28.2 L5.6 -14.4" w={4.6} fill={AV_ORANGE} />
+            {/* the tunic and sash (the torso sits 8 lower than when he stands) */}
+            <AangTunic dy={8} />
 
-            {/* arms: upper arms out and down, forearms folding in so the fists meet at the chest */}
-            {([-1, 1] as const).map(sx => (
-                <g key={sx}>
-                    <Limb d={`M${sx * 6.6} -27 L${sx * 12.6} -17.4`} w={5} fill={AV_YELLOW} />
-                    <Limb d={`M${sx * 12.6} -17.4 L${sx * 4.6} -21.2`} w={4.8} fill={AV_YELLOW} />
-                </g>
-            ))}
+            {/* arms: the upper arms come out from under the shawl (which covers the shoulders), the elbows well out; the forearms fold in IN FRONT of it so the fists meet at the chest */}
+            {([-1, 1] as const).map(sx => <AangSleeve key={sx} a={[sx * 7.4, -28]} b={[sx * 15.4, -17.2]} />)}
+            <AangShawl dy={8} sx={1.18} />
+            {([-1, 1] as const).map(sx => <AangSleeve key={sx} a={[sx * 15.4, -17.2]} b={[sx * 4.4, -21.4]} w={4.8} />)}
             <circle cx={-2.4} cy={-21.6} r={2.4} {...F} fill={AV_SKIN} strokeWidth={1.1} />
             <circle cx={2.4} cy={-21.6} r={2.4} {...F} fill={AV_SKIN} strokeWidth={1.1} />
             <path d="M-3.8 -23.2 V-20 L-1.2 -21.6 Z M3.8 -23.2 V-20 L1.2 -21.6 Z" fill={AV_ARROW} stroke="none" />
@@ -107,7 +101,7 @@ export function AangMeditate({ animate = true, dur = 10, delay = 0, ...p }: Plac
             {/* the glow: the same arrows again, lit, each in a little halo of its own */}
             {lit(
                 <g>
-                    {[[0, -45], [-2.4, -21.6], [2.4, -21.6], [-6.5, -1.8], [6.5, -1.8]].map(([x, y], i) => (
+                    {[[0, -45], [-2.4, -21.6], [2.4, -21.6]].map(([x, y], i) => (
                         <g key={i} transform={`translate(${x} ${y})`} fill={AURA} stroke="none">
                             <circle r={i === 0 ? 7 : 5.4} opacity={0.18} />
                             <circle r={i === 0 ? 4.6 : 3.6} opacity={0.3} />
@@ -115,7 +109,6 @@ export function AangMeditate({ animate = true, dur = 10, delay = 0, ...p }: Plac
                     ))}
                     <path d={foreheadArrow} fill={LIT} stroke="var(--sc-snow)" strokeWidth={0.6} strokeLinejoin="round" />
                     <path d="M-3.8 -23.2 V-20 L-1.2 -21.6 Z M3.8 -23.2 V-20 L1.2 -21.6 Z" fill={LIT} stroke="var(--sc-snow)" strokeWidth={0.5} strokeLinejoin="round" />
-                    <path d={`${footArrow(-1)} ${footArrow(1)}`} fill={LIT} stroke="var(--sc-snow)" strokeWidth={0.5} />
                 </g>,
                 'lit',
             )}

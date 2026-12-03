@@ -6,6 +6,7 @@ import {
 } from '@/app/components/scenery/illustrations'
 
 export type SectionKind = 'brief' | 'contribution' | 'architecture' | 'features' | 'challenges' | 'takeaways' | 'retro'
+export const SECTION_KINDS: SectionKind[] = ['brief', 'contribution', 'architecture', 'features', 'challenges', 'takeaways', 'retro']
 
 const INK = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 const PAPER = { ...INK, fill: 'var(--scene-fill)' } as const
@@ -27,9 +28,18 @@ const PAPER = { ...INK, fill: 'var(--scene-fill)' } as const
  *   retro         a signpost pointing at a far peak      ↔  a rocket on the pad, tower beside it
  */
 export default function ProjectSectionIcon({ kind }: { kind: SectionKind }) {
-    const clip = `smk-${kind}`
     return (
         <svg className="section-mark" viewBox="0 0 96 96" aria-hidden="true">
+            <SectionMarkArt kind={kind} />
+        </svg>
+    )
+}
+
+/** the artwork of one section patch, in its own 96 × 96 box. Also what tools/registry.tsx draws for the docs. */
+export function SectionMarkArt({ kind }: { kind: SectionKind }) {
+    const clip = `smk-${kind}`
+    return (
+        <>
             <defs><clipPath id={clip}><circle cx="48" cy="48" r="41" /></clipPath></defs>
 
             {/* the patch itself: sky disc, scene (clipped to the disc), then the ring on top */}
@@ -41,7 +51,7 @@ export default function ProjectSectionIcon({ kind }: { kind: SectionKind }) {
             <circle cx="48" cy="48" r="43" {...INK} strokeWidth={1.6} />
             <circle className="mark-ring" cx="48" cy="48" r="39.4" {...INK} strokeWidth={0.8} strokeDasharray="0.1 3.6" opacity={0.7} />
             <path d="M48 2 V6.5 M48 89.5 V94 M2 48 H6.5 M89.5 48 H94" {...INK} strokeWidth={1.4} />
-        </svg>
+        </>
     )
 }
 

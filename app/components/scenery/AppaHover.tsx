@@ -11,7 +11,8 @@ import { useReducedMotion } from '@/app/components/useReducedMotion'
  *    recedes — fading in at the start and out at the end, so he can melt into the sun — then the loop starts again. The tail swishes the
  *    whole way. With reduced motion he is a still frame partway along the flight.
  *
- * Optional `children` are riders for the saddle (see Appa: stand them on y = −64 between x = −20 and 20).
+ * Flying alone he wears NO saddle or harness; the saddle appears only when `children` (riders) are given (see Appa: stand them on y = −64
+ * between x = −20 and 20).
  * Placed like every other part: (x, y) is the middle of his feet, `s` scales him (~183 wide × 87 tall at 1).
  */
 const CYCLES = 3, STEPS = 72, DUR = '3.6s'
@@ -25,7 +26,7 @@ export default function AppaHover({ x = 0, y = 0, s = 1, tilt = 0, fly, children
     if (!fly) {
         return (
             <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
-                <AppaClassicForm x={0} y={0} s={s} tailAnim={reduce ? undefined : tail}>{children}</AppaClassicForm>
+                <AppaClassicForm x={0} y={0} s={s} saddle={!!children} tailAnim={reduce ? undefined : tail}>{children}</AppaClassicForm>
             </g>
         )
     }
@@ -34,7 +35,7 @@ export default function AppaHover({ x = 0, y = 0, s = 1, tilt = 0, fly, children
         const t = 0.55
         return (
             <g transform={`translate(${x + dx * t} ${y + dy * t}) rotate(${tilt})`}>
-                <AppaClassicForm x={0} y={0} s={s + (fly.s1 - s) * t}>{children}</AppaClassicForm>
+                <AppaClassicForm x={0} y={0} s={s + (fly.s1 - s) * t} saddle={!!children}>{children}</AppaClassicForm>
             </g>
         )
     }
@@ -47,7 +48,7 @@ export default function AppaHover({ x = 0, y = 0, s = 1, tilt = 0, fly, children
             <g transform={`rotate(${tilt})`}>
                 <g>
                     <animateTransform attributeName="transform" type="scale" values={`${s};${fly.s1}`} dur={dur} repeatCount="indefinite" />
-                    <AppaClassicForm x={0} y={0} s={1} tailAnim={tail}>{children}</AppaClassicForm>
+                    <AppaClassicForm x={0} y={0} s={1} saddle={!!children} tailAnim={tail}>{children}</AppaClassicForm>
                 </g>
             </g>
         </g>

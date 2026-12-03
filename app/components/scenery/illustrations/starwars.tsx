@@ -47,7 +47,7 @@ function Rot({ rest = 0, anim, px = 0, py = 0, children }: { rest?: number; anim
 /** a lightsaber, hilt at the origin, blade growing up into −y. Outlined hilt, a flat-filled blade with a pale core, and a
  *  halo of stacked translucent strokes (the house glow, stretched along the blade). With `anim` the blade ignites, retracts
  *  and its halo breathes on the scene's clock; without it the blade is lit at full length (the reduced-motion frame). */
-function Saber({ tone, len = 36, anim }: { tone: string; len?: number; anim?: SaberAnim }) {
+export function Saber({ tone, len = 36, anim }: { tone: string; len?: number; anim?: SaberAnim }) {
     const kt = anim?.times.join(';')
     const dur = anim ? `${anim.dur}s` : undefined
     const halo = (w: number, o: number) => <path d={`M0 0 V${-len}`} stroke={tone} strokeWidth={w} strokeLinecap="round" fill="none" opacity={o} />

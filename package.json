@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "illustrations": "bash tools/build.sh"
+    "illustrations": "bash tools/build.sh",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "^16.3.5",
@@ -16,6 +17,7 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.50.0",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",

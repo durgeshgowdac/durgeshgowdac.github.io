@@ -11,6 +11,7 @@ import { SokkaThrow, AangKnock, HitSpark, Cheerers, GagBubbles } from '@/app/com
 import { TophForm, MomoForm } from '@/app/components/scenery/avatarCast'
 import SpeechBubble from '@/app/components/scenery/SpeechBubble'
 import { SummitPeak, FramingRange, ClimbingHiker, BandMountains, ContactSummit, SUMMIT_PAD } from '@/app/components/scenery/HeroClimb'
+import { TitanMist } from '@/app/components/scenery/TitanMist'
 import HeroDuelStill from '@/app/components/HeroDuelStill'
 import DuelScene from '@/app/components/DuelScene'
 import HarryFlight, { HarryCrash } from '@/app/components/HarryFlight'
@@ -20,7 +21,7 @@ import {
     Planet, Moon, Satellite, Astronaut, Alien, Asteroid, LaunchTower, Dish, Lander, Rover, Crater, Stars,
     Deer, Fox, FoxWalk, Rabbit, Bird, Butterfly, Sparkle, Comet, Constellation, Rocket,
     Cairn, MistBand, Balloon, Beacon, Aurora, Nebula, LimbGlow, Abduction, Lantern, Countdown, CoconutBreak, WARM, GLOW,
-    Grogu, AangMeditate, MeditationRock, Glider, Rock, BreakingRocket, StagedRocket, StagedDebris, BlastPlanet, SpaceStation, Meteor,
+    Grogu, MysteryShack, OwlHouse, TitanSkeleton, AangMeditate, MeditationRock, Glider, Rock, BreakingRocket, StagedRocket, StagedDebris, BlastPlanet, SpaceStation, Meteor,
 } from '@/app/components/scenery/illustrations'
 
 /**
@@ -291,7 +292,7 @@ function Band({ variant }: { variant: Variant }) {
                             <Butterfly x={506} y={nearY(506) - 26} s={0.9} drift="c" delay={3} />
                             {/* the centre of the band belongs to the Avatar party: Appa behind, Toph · Sokka · Katara · Momo · Aang in front.
                                 (Its footprint is x ≈ 538 – 897, so its middle sits 2.6 units left of its origin: x = 722.6 puts that middle on the band's centre line.) */}
-                            <AvatarParty x={722.6} y={172} s={0.58} />
+                            <AvatarParty x={722.6} y={172} s={0.58} swish />
                             <Fern x={1020} y={nearY(1020) + 2} s={0.5} />
                             <CoconutBreak x={1125} y={nearY(1125) + 12} s={0.8} />
                         </>
@@ -369,33 +370,38 @@ function Band({ variant }: { variant: Variant }) {
                         </>
                     ) : variant === 'about' ? (
                         /* About header, Space — the lunar base, on three ground layers (far ≈ ×0.5, middle ≈ ×0.75, near ×1; every foot planted on its ridge) with the
-                           mountains' bare crags behind. FAR: flag · beacon · dish · launch pad with its rocket · dish · beacon. MIDDLE: lander · astronaut · rover · saucer
+                           mountains' bare crags behind. FAR: flag · beacon · launch pad with its rocket · dish · beacon. MIDDLE: lander · the Owl House · rover · saucer
                            with its alien. NEAR: craters, rocks, the big rover, lander, a waving astronaut and a flag. Each item has its own stretch of ground. */
                         <>
                             <Flag x={96} y={farY(96) + 1} s={0.6} />
                             <Beacon x={236} y={farY(236) - 2} s={0.55} delay={0.6} />
-                            <Dish x={400} y={farY(400) + 1} s={0.5} />
+                            <OwlHouse x={372} y={midY(800) + 2} s={1.2} />
+                            {/* the Titan's skeleton (the Boiling Isles themselves) lies half-buried on the middle ridge right of the Owl House: tail and folded wing on the left,
+                                the tall ribs, then the horned skull on the right. It takes the stretch the crater and the rover had (x ≈ 485 – 870); the rover moved on to the
+                                open ground further right, and the launch pad behind stepped aside so the skull does not hide it. */}
+                            <TitanMist x={672} y={midY(672) + 2} layer="back" reduce={reduceBand} />
+                            <TitanSkeleton x={672} y={midY(672) + 2} s={1.2} />
+                            {/* mist and smoke about the bones (see TitanMist): a low veil behind them, a thicker one over their foot, and three wisps rising from the skull, the ribcage and the knee */}
+                            <TitanMist x={672} y={midY(672) + 2} layer="front" reduce={reduceBand} />
                             {/* the pad on the far ridge launches, exactly as the Contacts ground station's does (same 11.6 s clock, scaled to this pad's size): engines light,
                                 lift-off, the rocket climbs and breaks apart high up, the pieces fade, the pad stands empty a moment, then a new rocket waits for the next loop */}
-                            <Launch x={812} y={farY(812) + 1} s={0.42} curve="" rise={84} flightScale={0.8} dur={11.6} reduce={reduceBand}
+                            <Launch x={925} y={farY(925) + 1} s={0.42} curve="" rise={84} flightScale={0.8} dur={11.6} reduce={reduceBand}
                                     ign={2.4 / 11.6} lift={3.6 / 11.6} end={8.33 / 11.6} breakAt={8 / 11.6} breakSpan={2.2 / 11.6} />
                             <Dish x={1010} y={farY(1010) + 1} s={0.45} />
                             <Beacon x={1330} y={farY(1330) - 2} s={0.5} delay={1.6} />
                             <Lander x={178} y={midY(178) + 2} s={1.0} />
-                            <Crater x={520} y={midY(520) + 10} w={44} o={0.5} />
-                            <Rover x={620} y={midY(620) + 2} s={0.9} />
-                            <Crater x={740} y={midY(740) + 10} w={40} o={0.5} />
+                            <Rover x={1090} y={midY(1090) + 2} s={0.9} />
+                            <Crater x={1150} y={midY(1150) + 10} w={40} o={0.5} />
                             <Abduction x={1232} y={midY(1232) + 2} h={84} ufo={0.6}><Alien s={0.72} /></Abduction>
                             <Crater x={150} y={nearY(150) + 8} w={40} o={0.55} />
                             <Asteroid x={330} y={nearY(330) - 2} s={0.5} o={0.7} />
                             <Asteroid x={560} y={nearY(560) - 2} s={0.7} o={0.7} />
                             <Crater x={680} y={nearY(680) + 9} w={60} o={0.6} />
-                            <Lander x={800} y={nearY(800) + 4} s={1.3} />
                             <Asteroid x={900} y={nearY(900) - 2} s={0.55} o={0.7} />
-                            <Astronaut x={970} y={nearY(970) + 2} s={0.85} />
+                            <Astronaut x={1010} y={nearY(1010) + 2} s={0.85} />
                             <Crater x={1090} y={nearY(1090) + 8} w={56} o={0.55} />
-                            <Flag x={1160} y={nearY(1160) + 2} s={0.9} />
-                            <Asteroid x={1300} y={nearY(1300) - 2} s={0.8} o={0.7} r={18} />
+                            <Flag x={1330} y={nearY(1330) + 2} s={0.9} />
+                            <Asteroid x={1190} y={nearY(1190) - 2} s={0.8} o={0.7} r={18} />
                             <Crater x={1380} y={nearY(1380) + 8} w={44} o={0.55} />
                             <Sparkle x={70} y={74} s={0.8} delay={1.2} />
                             <Sparkle x={330} y={96} delay={0.5} s={0.7} />
@@ -856,7 +862,7 @@ function Focal() {
                     that ends it (the heading's last letter is ~40 units left of the art's edge); the tail streams away up and to the right, all of it inside the art
                     (the sky above y = 0 is cropped) */}
                 <Comet x={54} y={62} r={-170} len={92} />
-                <Moon x={78} y={318} r={20} />
+                <Moon x={78} y={325} r={20} />
                 <Moon x={562} y={592} r={9} />
                 <Asteroid x={466} y={540} s={1.05} r={20} o={0.7} />
                 <Asteroid x={514} y={512} s={0.6} r={-10} o={0.55} />
@@ -865,7 +871,7 @@ function Focal() {
                 <Sparkle x={246} y={250} s={0.8} delay={1.9} />
                 <Sparkle x={572} y={120} s={0.8} delay={0.7} />
                 <g transform={GROUND_TO_FOCAL}><GroundBack /><GroundFront /></g>
-                <Crater x={452} y={676} w={60} />
+                <Crater x={430} y={676} w={60} />
                 <Crater x={606} y={652} w={40} o={0.5} />
                 <path className="scene-ribbon" d={TRAJ} opacity={0.85} />
                 {/* the sky below the flight line, spread out: relay beacons, a station, a distant ringed world, moons and a loose belt of rocks, with the odd
@@ -877,8 +883,8 @@ function Focal() {
                 <Beacon x={292} y={408} s={0.6} delay={0.8} />
                 <Beacon x={438} y={494} s={0.56} delay={1.6} />
                 <Beacon x={606} y={326} s={0.5} delay={2.4} />
-                <Satellite x={548} y={410} s={0.8} />
-                <SpaceStation x={352} y={462} s={0.8} r={-10} />
+                <Satellite x={450} y={410} s={0.8} />
+                <SpaceStation x={85} y={450} s={0.8} r={-10} />
                 <Asteroid x={404} y={528} s={0.5} r={30} o={0.55} />
                 <Asteroid x={574} y={556} s={0.5} r={-20} o={0.5} />
                 <Asteroid x={330} y={540} s={0.45} r={12} o={0.5} />
@@ -888,8 +894,8 @@ function Focal() {
                 <Sparkle x={604} y={520} s={0.8} delay={2.2} />
                 <Sparkle x={226} y={410} s={0.7} delay={0.9} />
                 <Sparkle x={500} y={470} s={0.6} delay={2.8} />
-                <Meteor x={600} y={378} dx={-120} dy={52} dur={13} at={3.5} />
-                <Meteor x={470} y={448} dx={-100} dy={42} dur={19} at={11} len={28} />
+                <Meteor x={240} y={50} dx={-120} dy={52} dur={13} at={3.5} />
+                <Meteor x={220} y={125} dx={-100} dy={42} dur={19} at={11} len={28} />
                 {/* launch complex: the crew chief waves beside a digital countdown; pad + rocket + tower behind them */}
                 <LaunchCountdown x={58} y={650} s={0.72} reduce={reduce} />
                 <Astronaut x={108} y={648} s={0.7} />
@@ -897,8 +903,10 @@ function Focal() {
                         ign={LAUNCH_IGNITION / LAUNCH_CYCLE} lift={LAUNCH_ZERO / LAUNCH_CYCLE} end={LAUNCH_END / LAUNCH_CYCLE} fade={0.04 / LAUNCH_CYCLE} goneAt={LAUNCH_HIT / LAUNCH_CYCLE} burnOut={LAUNCH_END / LAUNCH_CYCLE} smokeEnd={(LAUNCH_ZERO + 6) / LAUNCH_CYCLE}
                         stages={{ sep1: LAUNCH_SEP1 / LAUNCH_CYCLE, sep2: LAUNCH_SEP2 / LAUNCH_CYCLE, fair: LAUNCH_FAIR / LAUNCH_CYCLE,
                             off0: LAUNCH_DEBRIS_OFF[0] / LAUNCH_CYCLE, off1: LAUNCH_DEBRIS_OFF[1] / LAUNCH_CYCLE }} />
-                {/* the surface crew: the rover rolling by (the saucer and its alien now wait by the flag, on the left of the hero band) */}
-                <Rover x={548} y={670} s={1.25} />
+                {/* the surface crew: the Mystery Shack stands where the rover was (right of the craters, on the near ground), and the rover has rolled on to the open stretch
+                    between it and the launch pad (the saucer and its alien wait by the flag, on the left of the hero band) */}
+                <MysteryShack x={525} y={675} s={1} />
+                <OwlHouse x={352} y={650} s={1.2} />
                 {/* Harry and Hedwig, from the About page, climb a diagonal across the upper sky: above the rocket's flight line the whole way, then over the planet
                     (the bubble stays upright) */}
                 <HarryFlight x={-20} y={330} s={0.62} w={960} reach={1560} rotate={-21} reduce={reduce} say={HP_LINE} />

@@ -9,50 +9,56 @@
     {
      "part": "Aang",
      "name": "Aang",
-     "where": "Hero (meditating on a rock, staff on his left, glowing arrows and tattoos that fade to a small aura; `meditate.tsx`, `avatarState.tsx`); Contact gag; Ch.02 strip (Avatar State inside the four-element rings); About card marks",
-     "says": "Hero: meditates. Contact: gets his staff knocked out — \"Not cool, Sokka!\" Ch.02: \"That was supposed to be a small commit.\""
+     "where": "Hero (meditating on a rock, staff on his left, glowing arrows and tattoos that fade to a small aura; `meditate.tsx`, `avatarState.tsx`); Contact gag; Ch.02 strip (\"Four Elements, One Deadline\": rises into the Avatar State at totality, then settles for lunch); Appa flight scene (gliding); project-page header (the Avatar party)",
+     "says": "Contact: gets his staff knocked out — \"Not cool, Sokka!\" Ch.02: \"D-Day: survived. Demo: done. Comet handled. Who wants lunch?\" then, to the cabbage stall: \"Whoops! Instant coleslaw! Sorry!\""
     },
     {
      "part": "Katara",
      "name": "Katara",
-     "where": "Contact gag; Appa flight scene; Ch.02 strip (water streams); Water mark",
-     "says": "Contact: \"You break it, you fix it!\" Ch.02: \"Breathe. Then commit.\""
+     "where": "Contact gag; Appa flight scene; Ch.02 strip (practises water against Zuko, then her streams are drawn up into the Avatar State)",
+     "says": "Contact: \"You break it, you fix it!\" Ch.02: \"Stop planning, Sokka. Start building.\""
     },
     {
      "part": "Sokka",
      "name": "Sokka",
-     "where": "Contact gag (boomerang thrower); Appa flight scene; Ch.02 strip (planning board, pencil)",
-     "says": "Contact: \"Katara, get the glue!\" Flight: \"Appa Yip Yip!\" Ch.02: \"The plan is flawless. I just haven't found the flaw yet.\""
+     "where": "Contact gag (boomerang thrower); Appa flight scene; Ch.02 strip (reading a scroll beside the submarine blueprint, Momo on the board)",
+     "says": "Contact: \"Katara, get the glue!\" Flight: \"Appa Yip Yip!\" Ch.02: \"D-Day is noon. Sozin's comet arrives, demo starts. Nothing's built.\""
     },
     {
      "part": "Toph",
      "name": "Toph",
-     "where": "Hero summit (\"Melon-Lord\" pose); Contact gag; Appa flight scene; Ch.02 strip (boulder lift); Earth mark",
-     "says": "Hero: \"I am not Toph. I am Melon-Lord! Muah-ha-ha-ha-ha!\" Contact: \"Looks fine to me!\" Ch.02: \"Found your bug, Snoozles. It was under this rock.\""
+     "where": "Hero summit (\"Melon-Lord\" pose); Contact gag; Appa flight scene; Ch.02 strip (stomps and lifts the rock under Aang)",
+     "says": "Hero: \"I am not Toph. I am Melon-Lord! Muah-ha-ha-ha-ha!\" Contact: \"Looks fine to me!\" Ch.02: \"Bug was under this rock, Snoozles. Mission ready, Twinkletoes.\""
     },
     {
      "part": "Zuko",
      "name": "Zuko",
-     "where": "Ch.02 strip (fire streams); Fire mark",
-     "says": "\"I'm not angry. This is my debugging face.\""
+     "where": "Ch.02 strip (fire against Katara's water, then drawn up into the Avatar State); Fire mark",
+     "says": "\"I didn't get banished for a late demo.\""
     },
     {
      "part": "Iroh",
      "name": "Iroh",
-     "where": "Ch.02 strip (tea table); About \"Education\" card icon",
-     "says": "\"Pressure is just heat with a deadline. Have some tea.\""
+     "where": "Ch.02 strip (breathes a little fire over his tea)",
+     "says": "\"Every great plan needs a break, nephew. Preferably with tea.\""
     },
     {
      "part": "AppaSeamless",
      "name": "Appa",
-     "where": "Hero and Contact (flying toward the sun, fading into its glow); About focal (flying); Appa flight scene (Sokka, Toph, Katara riding, Aang gliding); Ch.02 strip",
+     "where": "Hero and Contact (flying toward the sun, fading into its glow); About focal (flying); Appa flight scene (Sokka, Toph, Katara riding, Aang gliding); Nature 404 (passing over the signpost); project-page header (the Avatar party)",
      "says": "Carries the party. Momo sits under his chin in the project-page header."
     },
     {
      "part": "Momo",
      "name": "Momo",
-     "where": "Hero summit (orbiting the peak); Contact; Appa flight; Aang's smaller rock (stationary); Ch.02 strip",
+     "where": "Hero summit (orbiting the peak); Contact; Appa flight; Ch.02 strip (perched on Sokka's blueprint)",
      "says": "Silent. Flaps when he flies."
+    },
+    {
+     "part": "CabbageMerchant",
+     "name": "Cai",
+     "where": "Ch.02 strip (\"Four Elements, One Deadline\"): minds his cabbage stall at the right edge; the stall floats in the Avatar State and comes down in pieces when it lets go",
+     "says": "\"My cabbages!\" then, after Aang's apology: \"Oh, forget it.\""
     }
    ]
   },
@@ -65,7 +71,7 @@
     {
      "part": "Ash",
      "name": "Ash (4'7\")",
-     "where": "About Ch.01, \"The Catch\" strip",
+     "where": "About Ch.01, \"The Catch\" strip. His cap, pack and the Master Ball also appear as About card marks (see illustrations.md)",
      "says": "Throws the Poké Ball. \"Yayyy! I caught a Snorlax!\" then \"Man, I'm glad we didn't have to carry him home!\""
     },
     {
@@ -76,14 +82,14 @@
     },
     {
      "part": "Snorlax",
-     "name": "Snorlax (5'5\")",
+     "name": "Snorlax (5'1\")",
      "where": "Ch.01 strip, head resting on a boulder",
-     "says": "Sleeps (Zzz), breathes; is caught."
+     "says": "Sleeps (Zzz), breathes; is caught. Resting like this he reads about 5′1″; standing he would be 6′11″."
     },
     {
      "part": "Ball",
      "name": "Poké Ball",
-     "where": "About \"Skills\" card mark (the large ball, as drawn there); the same ball is thrown in the Ch.01 strip",
+     "where": "Thrown by Ash in the Ch.01 strip",
      "says": "The catch."
     }
    ]
@@ -103,26 +109,26 @@
     {
      "part": "Fox",
      "name": "Fox",
-     "where": "Sports strip; project-page header; forest scenery",
+     "where": "Sports strip; project-page header; hero; About header (walks the near ground); forest scenery",
      "says": "Faces the rabbit across the project-page header."
     },
     {
      "part": "Rabbit",
      "name": "Rabbit",
-     "where": "Sports strip; project-page header; forest scenery",
+     "where": "Project-page header; hero; About header; journey strip. (The Taekwondo kicker in the Sports strip is a separate rabbit drawn inside that scene.)",
      "says": "Faces the fox across the project-page header."
     },
     {
      "part": "Deer",
      "name": "Deer",
-     "where": "Sports strip; project-page header; forest scenery",
+     "where": "Sports strip; project-page header; hero; About header; journey strip",
      "says": "Stands nearby in the project-page header."
     },
     {
      "part": "Owl",
      "name": "Owl",
-     "where": "Sports strip; project-page header; forest scenery",
-     "says": "Scenery piece, no lines."
+     "where": "Not placed in any scene at the moment",
+     "says": "Drawn and kept in the parts library, but no page uses it yet."
     }
    ]
   },
@@ -136,43 +142,43 @@
      "part": "Dipper",
      "name": "Dipper",
      "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "\"Journal says: clockwise.\""
+     "says": "\"It's 11:59, Grunkle Stan.\""
     },
     {
      "part": "Mabel",
      "name": "Mabel",
      "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "\"Needs more glitter!\" then, to Bill: \"Nice portal. Shame about the deadline.\" and \"Rude.\""
+     "says": "Throws glitter into the portal ring: \"Glitter for good luck!\""
     },
     {
      "part": "Stan",
      "name": "Stan",
      "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "\"Duct tape fixes everything.\""
+     "says": "\"Thirty years. One more minute. Almost.\""
     },
     {
      "part": "Soos",
      "name": "Soos",
      "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "\"Hey, it's working. Mostly.\""
+     "says": "\"It's glowing, Mr. Pines. Don't blink\""
     },
     {
      "part": "Ford",
      "name": "Ford",
      "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "\"Sorry I'm late. Traffic.\""
+     "says": "\"Thanks, Stan. What year is it?\""
     },
     {
      "part": "BillCipher",
      "name": "Bill Cipher",
      "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "Hovers on the right; the sky reddens as the deadline nears."
+     "says": "Floats in, bigger by the second: \"Time is dead. Deadlines are not. Tick, tock.\" Shrinks and blinks out: \"Boo. Later. Bye bye! Ouch.\""
     },
     {
      "part": "GfGnome",
      "name": "Gnome",
-     "where": "Ch.02 \"Portal Under Pressure\" strip; project-page footer",
-     "says": "A prop in the scene, like the Mystery Shack, the Universe Portal and console, a mushroom and the eye in the sky."
+     "where": "Ch.02 \"Portal Under Pressure\" strip: peeks out from behind a giant toadstool, ducks while Bill looms and pops back out when Ford steps through",
+     "says": "Its eyes follow whoever is speaking."
     }
    ],
    "note": "Props: Mystery Shack, the Universe Portal and console, a mushroom and the eye in the sky (see [illustrations.md](illustrations.md#gravity-falls))."
@@ -186,33 +192,33 @@
     {
      "part": "Luke",
      "name": "Luke Skywalker",
-     "where": "Duel (Contact section, project-page header band, **project-page footer**); hero (frozen clash); Space 404",
+     "where": "Duel \"A Family Matter\" (Contact section on Home and About); hero (frozen clash); Space 404 signpost scene",
      "says": "Duel: \"I'll never join you.\" 404: \"No. Tatooine.\""
     },
     {
      "part": "Vader",
      "name": "Darth Vader",
-     "where": "Same duel scenes; hero (frozen clash)",
+     "where": "Same duel scenes (Contact, 404 ground); hero (frozen clash)",
      "says": "Duel: \"Luke, I am your father.\""
     },
     {
      "part": "Grogu",
      "name": "Grogu",
-     "where": "Duel (on a rock beside the fight); hero",
-     "says": "Hero: \"Patu\" every 5 s. Duel, one line per cycle: \"A family reunion, this is?\" / \"Father of the year, you are.\" / \"Child support, you owe.\" / \"A lawyer, we need.\" / \"Bad father, he is.\""
+     "where": "Duel (on a rock beside the fight: Contact, 404 ground); hero",
+     "says": "Hero: \"Patu\", twice every 5 s. Duel, one line per cycle: \"A family reunion, this is?\" / \"Father of the year, you are.\" / \"Child support, you owe.\" / \"A lawyer, we need.\" / \"Bad father, he is.\""
     },
     {
      "part": "Falcon",
      "name": "Millennium Falcon",
-     "where": "About \"Skills\" card icon",
-     "says": "The ship."
+     "where": "Drawn and kept in the parts library; no page places it at the moment",
+     "says": "Drawn and kept; no page uses it yet."
     }
    ],
    "extra": [
     {
-     "name": "Faction marks",
-     "where": "Ch.02 hackathon cards: Galactic Empire, Rebel Alliance, Jedi Order, Sith Order",
-     "says": "Font Awesome icons in faction colours; see [Element marks](#element-marks)."
+     "name": "Crossed sabers",
+     "where": "About \"Skills\" card mark (Space)",
+     "says": "A card mark, see [illustrations.md](illustrations.md#pop-culture-card-marks)."
     }
    ]
   },
@@ -231,13 +237,13 @@
     {
      "part": "Hedwig",
      "name": "Hedwig",
-     "where": "Hero and About focal flight; About \"Achievements\" card",
+     "where": "Hero and About focal flight; small-screen profile flight; Quidditch strip",
      "says": "Flies beside Harry."
     },
     {
      "part": "Snitch",
      "name": "Golden Snitch",
-     "where": "Quidditch strip; About \"Achievements\" card icon",
+     "where": "Quidditch strip; About \"Achievements\" card mark (Space)",
      "says": "Jinks away from a Bludger; caught at the end."
     },
     {
@@ -267,6 +273,32 @@
    ]
   },
   {
+   "id": "owl-house",
+   "world": "Space mode",
+   "title": "The Owl House and the Boiling Isles",
+   "theme": "dark",
+   "members": [
+    {
+     "part": "OwlHouse",
+     "name": "The Owl House",
+     "where": "Space hero (near ground, beside the Mystery Shack) and the Space About backdrop (middle ground, between the lander and the rover): the crooked lavender house with its round owl-eye window and the tower behind it",
+     "says": "Silent. The house is the cast."
+    },
+    {
+     "part": "TitanSkeleton",
+     "name": "The Titan's skeleton",
+     "where": "Space About header (Ch.00 ground), on the middle ridge right of the Owl House, half-buried under a mound of ground: the Boiling Isles are the carcass of a Titan, so the skeleton lies on its back (skull tipped up at the raised, finger-pointing hand, ribcage, the other arm flat on the ground, a bent leg and a straight, paler one) beside Eda's house",
+     "says": "Silent. The bones are the setting."
+    },
+    {
+     "part": "SpinnerOwl",
+     "name": "The owl",
+     "where": "Centre of the Space loading ring; the four glyphs ride the ring round it",
+     "says": "Still inside the turning ring, blinks now and then."
+    }
+   ]
+  },
+  {
    "id": "space-originals",
    "world": "Space mode",
    "title": "Not from a franchise",
@@ -275,47 +307,47 @@
     {
      "part": "Astronaut",
      "name": "Astronaut",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Hero focal; journey strip; Sports strip (one half of the volleyball); About, project-header and Contact bands",
      "says": "Scenery piece, no lines."
     },
     {
      "part": "Alien",
      "name": "Alien",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Sports strip (the other half of the volleyball); beamed up by the saucer in the hero and the Contact, About and project-header bands",
      "says": "Scenery piece, no lines."
     },
     {
      "part": "Ufo",
      "name": "UFO",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Journey strip; the saucer that beams the alien up in the hero and the Contact, About and project-header bands",
      "says": "Scenery piece, no lines."
     },
     {
      "part": "Rover",
      "name": "Rover",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Hero focal; About and project-header bands",
      "says": "Scenery piece, no lines."
     },
     {
      "part": "Rocket",
      "name": "Rocket",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Hero launch; journey strip (as a staged rocket); About \"Journey\" card icon; scroll rail",
      "says": "Multistage, and breaks apart."
     },
     {
      "part": "Satellite",
      "name": "Satellite",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Hero sky and focal; journey strip; Inspiration and Sports strips; About and project-header skies",
      "says": "Scenery piece, no lines."
     },
     {
      "part": "Comet",
      "name": "Comet",
-     "where": "Hero, journey strip, header and footer skies",
+     "where": "Hero focal; journey strip; About strips; About and project-header skies",
      "says": "Scenery piece, no lines."
     }
    ],
-   "note": "Astronaut, Alien, UFO, Rover, Rocket, Satellite and Comet appear across the hero, journey strip, header and footer skies."
+   "note": "Where each one turns up is listed above; none of them speak."
   },
   {
    "id": "marks-nature",
@@ -352,32 +384,32 @@
   {
    "id": "marks-space",
    "world": "Element marks",
-   "title": "Space: Star Wars factions",
+   "title": "Space: The Owl House glyphs",
    "theme": "dark",
    "members": [
     {
-     "part": "MarkGalacticEmpire",
-     "name": "Galactic Empire",
-     "where": "Ch.02 hackathon card element marks; loading spinner",
-     "hint": "Process over improvisation"
+     "part": "GlyphLight",
+     "name": "Light",
+     "where": "Ch.02 hackathon card element marks; loading ring",
+     "hint": "Clarity before cleverness"
     },
     {
-     "part": "MarkRebelAlliance",
-     "name": "Rebel Alliance",
-     "where": "Ch.02 hackathon card element marks; loading spinner",
-     "hint": "Outnumbered, still shipping"
+     "part": "GlyphIce",
+     "name": "Ice",
+     "where": "Ch.02 hackathon card element marks; loading ring",
+     "hint": "Cool head, steady hands"
     },
     {
-     "part": "MarkJediOrder",
-     "name": "Jedi Order",
-     "where": "Ch.02 hackathon card element marks; loading spinner",
-     "hint": "Calm under pressure"
+     "part": "GlyphPlant",
+     "name": "Plant",
+     "where": "Ch.02 hackathon card element marks; loading ring",
+     "hint": "Grow it one commit at a time"
     },
     {
-     "part": "MarkSithOrder",
-     "name": "Sith Order",
-     "where": "Ch.02 hackathon card element marks; loading spinner",
-     "hint": "Unchecked ambition"
+     "part": "GlyphFire",
+     "name": "Fire",
+     "where": "Ch.02 hackathon card element marks; loading ring",
+     "hint": "Burn through the backlog"
     }
    ]
   }
@@ -385,11 +417,11 @@
  "worlds": [
   [
    "Avatar",
-   "Hero summit, Contact gag, About focal, Appa flight, Ch.02 header strip, element marks, card icons"
+   "Hero summit, Contact gag, About focal, Appa flight, Ch.02 header strip (\"Four Elements, One Deadline\"), element marks, loading ring, card marks"
   ],
   [
    "Pokémon",
-   "About Ch.01 strip"
+   "About Ch.01 strip; card marks"
   ],
   [
    "Gravity Falls",
@@ -397,11 +429,15 @@
   ],
   [
    "Star Wars",
-   "Duel in Contact, project header band and project footer; hero still; 404; Ch.02 element marks"
+   "Duel in Contact, project header band and project footer; hero still; 404; Skills card mark"
   ],
   [
    "Harry Potter",
-   "About Ch.01 strip; hero and About focal flight; 404"
+   "About Ch.01 strip; hero and About focal flight; 404; card marks"
+  ],
+  [
+   "The Owl House",
+   "About and hero ground (the house); Ch.02 element marks; loading ring (glyphs and owl)"
   ]
  ]
 }

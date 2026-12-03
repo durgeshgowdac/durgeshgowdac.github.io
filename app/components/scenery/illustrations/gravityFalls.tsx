@@ -33,7 +33,7 @@ const SHOE = 'color-mix(in srgb, var(--sc-line) 22%, var(--sc-door))'
 const SILVER = 'color-mix(in srgb, var(--sc-line) 40%, var(--sc-cloud))'
 const WOOD = 'color-mix(in srgb, var(--sc-trunk) 60%, var(--sc-sign))'
 const BILL_Y = 'var(--scene-glow)'
-const PAGES = 'color-mix(in srgb, var(--sc-sign) 62%, var(--sc-snow))'
+const PAGES = 'color-mix(in srgb, #e6d9ad 82%, var(--sc-snow))'                          // the page block's cream edge
 const SOOS_SHIRT = 'color-mix(in srgb, #34b283 84%, var(--sc-door))'                    // jade green
 const KHAKI = 'color-mix(in srgb, #cdb98c 86%, var(--sc-door))'                         // beige shorts
 const SOOS_HAT = 'color-mix(in srgb, #9a7249 82%, var(--sc-door))'                      // light brown cap
@@ -54,9 +54,8 @@ export const gfScale = (who: keyof typeof GF_CM) => Math.round((0.37 * GF_CM[who
 
 
 /**
- * How many digits Ford's raised hand and the hand on the cover of Journal 3 are drawn with. Asked for: FIVE (four fingers and a thumb). Note: in the show both the
- * journals' golden hand and Ford's own hands have SIX fingers (the Gravity Falls wiki says so for Journals 1–3 and for Ford), so set this to 6 for the canon look —
- * it is the only place the count lives.
+ * How many digits Ford's raised hand is drawn with. Asked for: FIVE (four fingers and a thumb). Note: in the show Ford's own hands have SIX fingers, so set this to 6
+ * for the canon look. (The golden hand on Journal 3's cover is NOT governed by this: it is always the six-fingered palm of the show, see `JournalPalm`.)
  */
 export const HAND_DIGITS = 5
 const rd = (n: number) => Math.round(n * 100) / 100
@@ -89,6 +88,37 @@ const eye = (cx: number, cy: number, rx = 1.6, ry = 1.8) => (
 )
 const line = (d: string, w = 0.8, o = 1) => <path d={d} fill="none" stroke={INK} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={o} />
 
+/**
+ * The golden six-fingered palm on the cover of Journal 3, retraced from the show's cover (a 1280×720 still): a rounded palm, FIVE fingers fanning up from it —
+ * the outer left one angled out, then four upright, the middle two the longest — and a SIXTH digit, the thumb, on the right, angled out and up. Each digit is a
+ * rounded stroke from its base in the palm to its tip. The coordinates are the still's pixels, mapped by `map` onto a hand ~11 units tall centred at (cx, cy);
+ * the "3" sits low in the palm, as on the cover.
+ */
+const PALM_PX = { x0: 662, y0: 310, k: 11 / 360 }                                        // the still's hand: centre (662, 310), 360 px tall
+const FINGERS_PX: [number, number, number, number, number][] = [                         // base x, y, tip x, y, width (px)
+    [572, 330, 538, 238, 40],      // outer left, angled out
+    [604, 310, 582, 182, 42],
+    [642, 300, 626, 138, 42],
+    [684, 296, 670, 136, 42],
+    [722, 304, 710, 152, 40],
+    [742, 395, 782, 288, 46],      // the sixth digit: the thumb, right side, angled out and up
+]
+function JournalPalm({ cx, cy }: { cx: number; cy: number }) {
+    const { x0, y0, k } = PALM_PX
+    const mx = (px: number) => rd(cx + (px - x0) * k), my = (py: number) => rd(cy + (py - y0) * k)
+    return (
+        <g>
+            <g stroke={AV_YELLOW} strokeLinecap="round" fill="none">
+                {FINGERS_PX.map(([bx, by, tx, ty, w], i) => <path key={i} d={`M${mx(bx)} ${my(by)} L${mx(tx)} ${my(ty)}`} strokeWidth={rd(w * k * 0.82)} />)}
+            </g>
+            <path d={`M${mx(548)} ${my(330)} C${mx(560)} ${my(300)} ${mx(790)} ${my(290)} ${mx(802)} ${my(340)} C${mx(806)} ${my(430)} ${mx(740)} ${my(492)} ${mx(676)} ${my(490)} C${mx(600)} ${my(486)} ${mx(542)} ${my(420)} ${mx(548)} ${my(330)} Z`} fill={AV_YELLOW} stroke="none" />
+            <g transform={`translate(${mx(686)} ${my(398)}) scale(0.56)`}>
+                <path d="M-2.4 -2.6 Q0 -4 2.4 -2.4 Q2.8 -0.9 0.4 -0.1 Q3.2 0.3 2.8 2.2 Q1.6 4.2 -2.6 3.2" fill="none" stroke={INK} strokeWidth={0.9} strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+        </g>
+    )
+}
+
 /** Dipper: the white-and-blue pine-tree cap, shaggy brown hair, a red nose, a navy vest over an orange tee, grey shorts; he hugs a CLOSED Journal 3 to his chest (maroon cover, gold corner caps, the gold hand with a "3") */
 export function Dipper(p: PlaceProps) {
     const items: Item[] = [
@@ -100,12 +130,13 @@ export function Dipper(p: PlaceProps) {
         path('M-6.8 -34 Q0 -36.8 6.8 -34 L7.8 -19 Q0 -16.8 -7.8 -19 Z', TEE),
         path('M-6.8 -34 L-2.6 -35 L-2.4 -17.6 L-7.8 -19 Z', NAVY), path('M6.8 -34 L2.6 -35 L2.4 -17.6 L7.8 -19 Z', NAVY),
         limb('M-6.8 -32 L-9.8 -24.6', 5, TEE), limb('M6.8 -32 L9.8 -24.6', 5, TEE),
-        path('M-4.8 -32.4 H6.6 V-16.6 H-4.8 Z', PAGES),                    // the page block, showing along the right and bottom edges
-        path('M-6 -33 H6 V-17.8 H-6 Z', JOURNAL),                          // the cover
-        path('M-6 -33 H-4.6 V-17.8 H-6 Z', SPINE),                         // the spine
+        path('M-5 -32.4 H6.6 V-16.4 H-5 Z', PAGES),                           // the page block, a cream edge showing along the right side and the bottom
+        path('M-6 -32.4 Q-6 -33 -5.4 -33 H5.4 Q6 -33 6 -32.4 V-18.4 Q6 -17.8 5.4 -17.8 H-5.4 Q-6 -17.8 -6 -18.4 Z', JOURNAL),   // the cover, corners rounded
+        path('M-6 -32.4 Q-6 -33 -5.4 -33 H-4.4 V-17.8 H-5.4 Q-6 -17.8 -6 -18.4 Z', SPINE),   // the spine
         limb('M-6.8 -32 L-10.6 -26', 5, TEE), limb('M6.8 -32 L10.6 -26', 5, TEE),                   // the upper arms, elbows out
-        limb('M-10.6 -26 L-7 -22.4', 3.6, SKIN), limb('M10.6 -26 L7 -22.4', 3.6, SKIN),             // the forearms come in to the book's lower sides
-        oval(-6.3, -21.8, 2.2, 2.6, SKIN), oval(6.3, -21.8, 2.2, 2.6, SKIN),                         // a hand gripping each side
+        limb('M-10.6 -26 L-8.4 -24.4', 3.4, SKIN), limb('M10.6 -26 L8.4 -24.4', 3.4, SKIN),               // the forearms come in to the book's sides, half-way down
+        oval(-7, -24.2, 1.7, 2.4, SKIN), oval(7, -24.2, 1.7, 2.4, SKIN),                             // a hand gripping each side, clear of the corner caps
+        oval(-5.2, -26, 0.8, 1.5, SKIN), oval(5.2, -26, 0.8, 1.5, SKIN),                         // each thumb over the cover's edge
         oval(-8.4, -41, 1.6, 2.3, SKIN), oval(8.4, -41, 1.6, 2.3, SKIN),
         oval(0, -42, 8.6, 8.6, SKIN),
         path('M-8.2 -43 L-9.8 -38 L-7.2 -39.6 L-7.4 -35.6 L-5 -39 Z', HAIR), path('M8.2 -43 L9.8 -38 L7.2 -39.6 L7.4 -35.6 L5 -39 Z', HAIR),
@@ -114,15 +145,15 @@ export function Dipper(p: PlaceProps) {
         path('M-9.8 -44.4 Q0 -48.2 9.8 -44.4 L9.4 -42.4 Q0 -46 -9.4 -42.4 Z', CAP_BLUE),
         path('M0 -52.6 L1.9 -50.2 H1 L2.3 -48.3 H0.5 V-47.2 H-0.5 V-48.3 H-2.3 L-1 -50.2 H-1.9 Z', CAP_BLUE),   // the pine: small, centred on the white crown
     ]
-    const digits = digitSegs(0, -26, 5.6)
     const details = (
         <>
             {line('M-5.6 -7 H-1.2 M-5.6 -5.4 H-1.2 M1.2 -7 H5.6 M1.2 -5.4 H5.6', 0.7, 0.8)}
-            {/* Journal 3: gold corner caps, a dark spine, the gold hand (HAND_DIGITS digits), a black "3" in the palm */}
-            <path d="M-6 -33 h3 l-3 3 Z M6 -33 h-3 l3 3 Z M-6 -17.8 h3 l-3 -3 Z M6 -17.8 h-3 l3 -3 Z" fill={AV_YELLOW} stroke={INK} strokeWidth={0.4} strokeLinejoin="round" />
-            <g stroke={AV_YELLOW} strokeLinecap="round" fill="none">{digits.map(([a, b, c, d, thumb], i) => <path key={i} d={`M${a} ${b} L${c} ${d}`} strokeWidth={thumb ? 1.6 : 1.25} />)}</g>
-            <ellipse cx={0} cy={-26} rx={2.6} ry={2.9} fill={AV_YELLOW} stroke="none" />
-            <path d="M-1.1 -27.2 Q0.9 -28.2 1.4 -26.8 Q1.1 -25.9 -0.1 -25.9 Q1.6 -25.7 1.5 -24.4 Q0.8 -23 -1.3 -23.9" fill="none" stroke={INK} strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" />
+            {/* Journal 3: gold corner caps (inside the cover's corners), two gold bands round the spine, a cream page edge with its lines,
+                the gold six-fingered palm and a black "3" in it */}
+            <path d="M-6 -29.2 H-3.8 M-6 -21.6 H-3.8" stroke={AV_YELLOW} strokeWidth={0.9} />
+            {line('M-4.4 -17.1 H5.8 M-4 -16.7 H6', 0.3, 0.55)}
+            <path d="M-6 -32.4 Q-6 -33 -5.4 -33 H-3 L-6 -30 Z M6 -32.4 Q6 -33 5.4 -33 H3 L6 -30 Z M-6 -18.4 Q-6 -17.8 -5.4 -17.8 H-3 L-6 -20.8 Z M6 -18.4 Q6 -17.8 5.4 -17.8 H3 L6 -20.8 Z" fill={AV_YELLOW} stroke={INK} strokeWidth={0.4} strokeLinejoin="round" />
+            <JournalPalm cx={0.9} cy={-25.4} />
 
             {line('M-9.6 -44.4 Q0 -48 9.6 -44.4', 0.7, 0.8)}
             {eye(-3, -40.8)}{eye(3, -40.8)}

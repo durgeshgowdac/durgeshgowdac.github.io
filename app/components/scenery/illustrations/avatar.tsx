@@ -1,6 +1,7 @@
 /** Avatar: The Last Airbender cast — Aang, Sokka, Katara, Momo, Toph and the glider. */
 import type { ReactNode } from 'react'
-import { AV_ARROW, AV_BLUE, AV_BLUE_D, AV_BOOT, AV_HAIR, AV_MOMO, AV_MOMO_BELLY, AV_MOMO_WING, AV_ORANGE, AV_SKIN, AV_TRIBE_SKIN, AV_TRIM, AV_WOOD, AV_YELLOW, TOPH_BELT, TOPH_CREAM, TOPH_EYE, TOPH_G, TOPH_GD } from './avatarPalette'
+import { AangLeg, AangShawl, AangSleeve, AangTunic } from './aangClothes'
+import { AV_ARROW, AV_BLUE, AV_BLUE_D, AV_BONE, AV_BOOM, AV_DRESS, AV_SLATE, AV_STONE, AV_BOOT, AV_GLOVE, AV_HAIR, AV_MOMO, AV_MOMO_BELLY, AV_MOMO_WING, AV_ORANGE, AV_PAD, AV_SKIN, AV_STRAP, AV_TRIBE_SKIN, AV_TRIM, AV_WOOD, AV_WRAP, AV_YELLOW, TOPH_BELT, TOPH_CREAM, TOPH_EYE, TOPH_G, TOPH_GD } from './avatarPalette'
 import { DOT, F, L, Limb, P, type PlaceProps, SHADE } from './core'
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -99,30 +100,25 @@ export function Aang({ staff = true, fly = false, raise = false, staffWrap, ...p
         <P {...p}>
             {staff && !fly && !raise && (staffWrap ? staffWrap(<Glider x={12.8} />) : <Glider x={12.8} />)}
             {staff && !fly && raise && (staffWrap ? staffWrap(<g transform="translate(15.6 -28)"><Glider /></g>) : <g transform="translate(15.6 -28)"><Glider /></g>)}
-            {/* baggy orange trousers, bare feet with their arrows */}
-            <Limb d={`M-3.4 -18 L${-lx} -4.6`} w={6.8} fill={AV_ORANGE} />
-            <Limb d={`M3.4 -18 L${lx} -4.6`} w={6.8} fill={AV_ORANGE} />
-            <ellipse cx={-fx} cy={-1.8} rx={3.8} ry={1.9} {...F} fill={AV_SKIN} strokeWidth={1.1} />
-            <ellipse cx={fx} cy={-1.8} rx={3.8} ry={1.9} {...F} fill={AV_SKIN} strokeWidth={1.1} />
-            <path d={`M${-fx} -0.6 l-1.1 -2.2 h2.2 Z M${fx} -0.6 l-1.1 -2.2 h2.2 Z`} fill={AV_ARROW} stroke="none" />
-            {/* yellow tunic, orange sash and the shawl across the chest */}
-            <path d="M-7 -37 Q0 -40.4 7 -37 L8.2 -18 Q0 -14.6 -8.2 -18 Z" {...F} fill={AV_YELLOW} />
-            <path d="M3 -38.6 Q5.4 -38.2 7 -37 L8.2 -18 Q5 -16.6 3.4 -16.6 Z" {...SHADE} />
-            <path d="M-8.4 -21.4 Q0 -18 8.4 -21.4 L8 -17.6 Q0 -14.2 -8 -17.6 Z" {...F} fill={AV_ORANGE} strokeWidth={1.1} />
-            <Limb d="M-5.6 -36.2 L5.6 -22.4" w={4.6} fill={AV_ORANGE} />
-            {/* arms */}
+            {/* brown trousers gathered into tall red-orange boots */}
+            <AangLeg hip={[-3.4, -18]} ankle={[-lx, -9]} x={-fx} toe={-0.6} />
+            <AangLeg hip={[3.4, -18]} ankle={[lx, -9]} x={fx} toe={0.6} />
+            {/* the yellow tunic, the long sleeves, then the orange shawl (over the sleeves, belted by the sash) and the hands on top */}
+            <AangTunic />
             {fly ? (
                 <>
-                    <Limb d="M-6.6 -35 L-16 -59" w={5} fill={AV_YELLOW} />
+                    <AangSleeve a={[-6.6, -35]} b={[-16, -59]} />
+                    <AangSleeve a={[6.6, -35]} b={[16, -59]} />
+                    <AangShawl />
                     {hand(-16.4, -61.4)}
-                    <Limb d="M6.6 -35 L16 -59" w={5} fill={AV_YELLOW} />
                     {hand(16.4, -61.4)}
                 </>
             ) : (
                 <>
-                    <Limb d="M-6.6 -35 L-10.4 -22.6" w={5} fill={AV_YELLOW} />
+                    <AangSleeve a={[-6.6, -35]} b={[-10.4, -22.6]} />
+                    <AangSleeve a={[6.6, -35]} b={raise ? [15, -56] : [11.4, -24]} />
+                    <AangShawl />
                     {hand(-10.8, -21)}
-                    <Limb d={raise ? 'M6.6 -35 L15 -56' : 'M6.6 -35 L11.4 -24'} w={5} fill={AV_YELLOW} />
                     {raise ? hand(15.6, -58.2) : hand(11.8, -22.4)}
                 </>
             )}
@@ -139,11 +135,14 @@ export function Aang({ staff = true, fly = false, raise = false, staffWrap, ...p
     )
 }
 
-/** A boomerang, centred on the origin (so a scene can throw it): a bent wooden blade, a dark grip at the elbow and two gold inlays. */
-/** holding a boomerang by its lower end tip: the tip (local point) sits in the hand, and the boomerang stands up from it, tilted a little away from his head */
-export const GRIP_TIP: [number, number] = [13, -7.5]   // the lower arm's end, just inside the cap, so the hand covers it
+/** Sokka's boomerang, traced from the reference drawing (boomerang.jpg) and centred on the origin (so a scene can throw it): a flat, angular blade, ~21 wide and
+ *  ~28 tall — a short barbed arm hooking off to the left at the top, a long arm running straight down to a point — in light periwinkle blue with a dark outline,
+ *  a white highlight along its top and right edges and two round holes. `grip` is a point of the boomerang (its own units) that becomes the origin. */
+export const BOOMERANG_PATH = 'M-10.4 -13.9 C-9.12 -11.84 -8.54 -9.63 -7.7 -7.4 C-7.7 -6.6 -7.7 -5.8 -7.7 -5 C-6.33 -5.51 -4.91 -5.81 -3.4 -6 C-0.58 -6 2.26 -6.1 4.5 -4.7 C6.35 -2.59 6.8 0.05 6.8 2.9 C7.25 6.5 7.55 10.2 8 13.8 C8.03 13.8 8.12 13.78 8.3 13.6 C9.44 12.08 10.05 10.6 10.5 8.8 C10.35 7.62 10.35 6.29 10.2 5.1 C10.2 0.48 9.6 -4 9.6 -8.6 C2.91 -10.27 -3.71 -12.23 -10.4 -13.9 Z'
+/** holding a boomerang by its lower end tip: the tip (local point) sits in the hand, and the boomerang stands up from it, its hooked arm leaning out and away from his head */
+export const GRIP_TIP: [number, number] = [8.6, 12.6]   // the long arm's lower end, just inside the point, so the hand covers it
 export const GRIP_AT: [number, number] = [16.2, -42.8] // …sits here, in the raised arm's own (pre-mirror) frame
-export const GRIP_R = 105                              // …turned this much (the arm's own frame)
+export const GRIP_R = 50                               // …turned this much (the arm's own frame)
 
 export function Boomerang({ grip, ...p }: PlaceProps & {
     /** a point of the boomerang (in its own units) that becomes the origin: place it, rotate it and scale it about THAT point — e.g. an end tip, to hold it by that end */
@@ -152,23 +151,43 @@ export function Boomerang({ grip, ...p }: PlaceProps & {
     return (
         <P {...p}>
             <g transform={grip ? `translate(${-grip[0]} ${-grip[1]})` : undefined}>
-                <Limb d="M-15 -9 L0 3.8 L15 -9" w={6.4} fill={AV_WOOD} />
-                <Limb d="M-2.8 1.2 L0 3.8 L2.8 1.2" w={6.4} fill={AV_HAIR} />
-                <path d="M-11.6 -6 L-6 -2 M11.6 -6 L6 -2" stroke={AV_YELLOW} strokeWidth={1.2} strokeLinecap="round" fill="none" />
+                <path d={BOOMERANG_PATH} {...F} fill={AV_BOOM} strokeWidth={1.3} />
+                <path d="M8.2 -7.4 C8.4 -3 8.7 1 8.8 5 M-8.4 -11.6 L8 -8" fill="none" stroke={AV_TRIM} strokeWidth={1} strokeLinecap="round" />
+                <circle cx={-3.8} cy={-8.3} r={0.95} {...F} strokeWidth={0.8} />
+                <circle cx={6.5} cy={-6.2} r={0.95} {...F} strokeWidth={0.8} />
             </g>
         </P>
     )
 }
 
-/** Sokka, facing front, ~72 tall (+ topknot): Water Tribe blue tunic with white trim, fur boots, shaved sides, a strip of hair on top pulled back
- *  into a wolf tail that hangs behind his head, a deadpan face. `boomerang` holds one in the hand named by `hand` (default his RIGHT, which is our left as he faces us; use 'left' for the other). */
-export function Sokka({ boomerang = true, hand = 'right', armFx, wristFx, boomerangFx, boomerangS = 1.05, gripTip = false, boomerangRot, ...p }: PlaceProps & {
+/** A blank open scroll, centred on the origin: a sheet 24 wide and 20 tall with a wooden roller across the top and another across the bottom (the hands hold the roller ends). */
+function ScrollSheet() {
+    const PAPER = 'color-mix(in srgb, var(--sc-sign) 38%, var(--sc-snow)'.concat(')')
+    return (
+        <g>
+            <path d="M-11 -9.4 H11 V9.4 H-11 Z" {...F} fill={PAPER} strokeWidth={1.1} />
+            <path d="M5 -9.4 H11 V9.4 H5 Z" {...SHADE} />
+            <rect x={-13} y={-11.4} width={26} height={3.6} rx={1.8} {...F} fill={AV_WOOD} strokeWidth={1} />
+            <rect x={-12.6} y={7.8} width={25.2} height={3.4} rx={1.7} {...F} fill={AV_WOOD} strokeWidth={1} />
+        </g>
+    )
+}
+
+/** Sokka, facing front, ~72 tall (+ topknot), after the model sheet: a sleeveless Water Tribe blue wrap tunic with a white crossover collar and a plain white sash,
+ *  bare upper arms, grey-white wraps on the forearms and dark fingerless gloves, a bone choker, dark-blue leggings with dark knee pads, tan boots with a lighter strap
+ *  over dark shoes (no weapon straps or sheaths); shaved sides, a strip of hair on top pulled back into a wolf tail that hangs behind his head, a deadpan face. `boomerang` holds one in the hand named by `hand` (default his RIGHT, which is our left as he faces us; use 'left' for the other). */
+export function Sokka({ boomerang = true, hand = 'right', armFx, wristFx, boomerangFx, boomerangS = 0.9, gripTip = false, boomerangRot, scroll = false, eyesWrap, ...p }: PlaceProps & {
     boomerang?: boolean; hand?: 'right' | 'left'
-    /** hold the boomerang by its LOWER END TIP (standing up from the hand) instead of by its middle */
+    /** he holds an OPEN SCROLL in the raised hand (instead of a boomerang or a pencil) and reads it: the forearm is lifted so the top roller sits at his hand beside his head, the paper hangs
+     *  down in front of him showing a little submarine plan and lines of writing, the head tilts toward it and the eyes look at it. `wristFx` / `armFx` still move the arm. */
+    scroll?: boolean
+    /** with `scroll`: wraps the two pupils (at ±3.2, −62.8) so a scene can sweep them along the lines as he reads */
+    eyesWrap?: (eyes: ReactNode) => ReactNode
+    /** kept for the throw scene: the boomerang is now always held by its LOWER END TIP (standing up from the hand); this only switches on `boomerangRot` */
     gripTip?: boolean
     /** with `gripTip`: SMIL elements (a rotate about GRIP_AT) turning the held boomerang about its gripped tip, inside the hand — so its angle can be adjusted as the arm moves */
     boomerangRot?: ReactNode
-    /** size of the held boomerang (default 1.05) */
+    /** size of the held boomerang (default 0.9) */
     boomerangS?: number
     /** SMIL elements (e.g. an <animateTransform type="rotate">) put INSIDE the raised arm's group — the whole arm, its hand and the held boomerang move together.
      *  The shoulder is at (8.6, −52.6) in the arm's own (pre-mirror) frame. */
@@ -179,75 +198,147 @@ export function Sokka({ boomerang = true, hand = 'right', armFx, wristFx, boomer
     /** SMIL elements put inside the held boomerang's group (e.g. an opacity <animate> to hide it while it is in the air) */
     boomerangFx?: ReactNode
 }) {
-    const boot = (sx: 1 | -1) => (
-        <>
-            <ellipse cx={4.9 * sx} cy={-2.4} rx={4.6} ry={2.6} {...F} fill={AV_BOOT} strokeWidth={1.1} />
-            <path d={`M${4.9 * sx - 4.2} -5.4 Q${4.9 * sx} -3.8 ${4.9 * sx + 4.2} -5.4 L${4.9 * sx + 3.8} -3.4 Q${4.9 * sx} -1.8 ${4.9 * sx - 3.8} -3.4 Z`} {...F} fill={AV_TRIM} strokeWidth={0.9} />
-        </>
-    )
+    /** a leg: dark-blue leggings, a dark knee pad, then a tan boot (a lighter strap round the shin) over a dark shoe */
+    const leg = (sx: 1 | -1) => {
+        const lx = 4.6 * sx
+        return (
+            <>
+                <Limb d={`M${lx} -26 V-12`} w={6.4} fill={AV_BLUE_D} />
+                <Limb d={`M${lx} -13 V-5.4`} w={6.8} fill={AV_BOOT} />
+                <path d={`M${lx - 3.1} -9.6 H${lx + 3.1}`} stroke={AV_STRAP} strokeWidth={1.7} strokeLinecap="butt" fill="none" />
+                <rect x={lx - 3.9} y={-18} width={7.8} height={5.8} rx={2.4} {...F} fill={AV_PAD} strokeWidth={1.1} />
+                <ellipse cx={lx + 0.3 * sx} cy={-2.4} rx={4.7} ry={2.6} {...F} fill={AV_PAD} strokeWidth={1.1} />
+            </>
+        )
+    }
+    /** a forearm wrap: a grey-white bandage along (x1,y1)→(x2,y2), a touch thicker than the arm, with a few fine bands across it */
+    const wrapOn = (x1: number, y1: number, x2: number, y2: number, n = 3) => {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, h = 1.7
+        return (
+            <>
+                <Limb d={`M${x1} ${y1} L${x2} ${y2}`} w={6.2} fill={AV_WRAP} />
+                {Array.from({ length: n }, (_, i) => {
+                    const t = (i + 1) / (n + 1), cx = x1 + dx * t, cy = y1 + dy * t
+                    return <path key={i} d={`M${cx - nx * h} ${cy - ny * h} L${cx + nx * h} ${cy + ny * h}`} stroke="currentColor" strokeWidth={0.55} opacity={0.6} fill="none" strokeLinecap="round" />
+                })}
+            </>
+        )
+    }
+    /** a dark fingerless glove (a fist) */
+    const glove = (cx: number, cy: number) => <circle cx={cx} cy={cy} r={2.4} {...F} fill={AV_GLOVE} strokeWidth={1.1} />
     return (
         <P {...p}>
-            <Limb d="M-4.4 -26 V-6.4" w={6.4} fill={AV_BLUE_D} />
-            <Limb d="M4.4 -26 V-6.4" w={6.4} fill={AV_BLUE_D} />
-            {boot(-1)}{boot(1)}
-            {/* tunic, white hem, belt */}
+            {leg(-1)}{leg(1)}
+            {/* tunic: sleeveless blue wrap, a plain white sash at the waist, the hem left bare over the leggings */}
             <path d="M-9 -54 Q0 -57.6 9 -54 L10.6 -41 L13 -25 Q0 -21.6 -13 -25 L-10.6 -41 Z" {...F} fill={AV_BLUE} />
             <path d="M3.4 -56 Q6.4 -55.6 9 -54 L10.6 -41 L13 -25 Q8 -23.2 4 -22.6 Z" {...SHADE} />
-            <path d="M-13.2 -26 Q0 -22.4 13.2 -26 L13 -23.2 Q0 -19.6 -13 -23.2 Z" {...F} fill={AV_TRIM} strokeWidth={1} />
-            <path d="M-10.6 -33.4 Q0 -30.4 10.6 -33.4 L10.4 -30.4 Q0 -27.6 -10.4 -30.4 Z" {...F} fill={AV_BLUE_D} strokeWidth={1.1} />
-            <rect x={-1.8} y={-33} width={3.6} height={3.4} rx={0.8} {...F} fill="var(--sc-sign)" strokeWidth={0.9} />
-            <path d="M-5.6 -54.4 Q0 -50.6 5.6 -54.4 L5.2 -52 Q0 -48.2 -5.2 -52 Z" {...F} fill={AV_TRIM} strokeWidth={0.9} />
-            {/* arms: one hangs, the other is raised to hold the boomerang. Drawn with the raised arm on our right, then mirrored when the
-                    holding hand is Sokka's RIGHT (our left, since he faces us) */}
+            <path d="M-3.4 -29.4 Q-4.4 -26.4 -5.8 -23.4" {...L} strokeWidth={0.8} opacity={0.55} />
+            <path d="M-10.8 -34 Q0 -31 10.8 -34 L10.5 -29.8 Q0 -26.8 -10.5 -29.8 Z" {...F} fill={AV_TRIM} strokeWidth={1.1} />
+            {/* the white crossover collar: the right-hand lapel runs on down across the chest to the sash */}
+            <Limb d="M-5.4 -54 L0.8 -46.4" w={4} fill={AV_TRIM} />
+            <Limb d="M5.4 -54 Q2.2 -46.6 -9 -32.6" w={4.4} fill={AV_TRIM} />
+            {/* the bone choker */}
+            <path d="M-4.8 -53.2 Q0 -50.2 4.8 -53.2" fill="none" stroke="currentColor" strokeWidth={3.1} strokeLinecap="round" />
+            <path d="M-4.8 -53.2 Q0 -50.2 4.8 -53.2" fill="none" stroke={AV_BONE} strokeWidth={1.5} strokeLinecap="round" />
+            {/* arms: bare to the elbow, then wrapped to the wrist, a dark fingerless glove at the end. One hangs, the other is raised to hold the boomerang. Drawn with the raised
+                    arm on our right, then mirrored when the holding hand is Sokka's RIGHT (our left, since he faces us) */}
             <g transform={hand === 'right' ? 'scale(-1 1)' : undefined}>
-                <Limb d="M-8.6 -53 L-12.6 -36" w={5.4} fill={AV_BLUE} />
-                <Limb d="M-12 -38.4 L-12.6 -36.4" w={6} fill={AV_TRIM} />
-                <circle cx={-13} cy={-33.8} r={2.2} {...F} fill={AV_TRIBE_SKIN} strokeWidth={1.1} />
-                <g>
-                    {armFx}
-                    <Limb d="M8.6 -52.6 L15.4 -43.4" w={5.4} fill={AV_BLUE} />
-                    <Limb d="M14.6 -44.6 L15.4 -43.4" w={6} fill={AV_TRIM} />
+                {!scroll && (
+                    <>
+                        <Limb d="M-8.6 -53 L-12.6 -36" w={5.4} fill={AV_TRIBE_SKIN} />
+                        {wrapOn(-10.8 + 0.2, -45.6, -12.5, -37.6)}
+                        {glove(-13, -33.8)}
+                    </>
+                )}
+                {scroll ? (
                     <g>
-                        {wristFx}
-                        {boomerang && <g>{boomerangFx}{gripTip
-                            ? <g>{boomerangRot}<Boomerang x={GRIP_AT[0]} y={GRIP_AT[1]} r={GRIP_R} s={boomerangS} grip={GRIP_TIP} /></g>
-                            : <Boomerang x={19.6} y={-43.4} r={82} s={boomerangS} />}</g>}
-                        <circle cx={15.9} cy={-42.2} r={2.2} {...F} fill={AV_TRIBE_SKIN} strokeWidth={1.1} />
+                        {armFx}
+                        {/* both hands on the scroll: the LEFT (our left) holds the top roller at its near end, the right holds the bottom roller; the sheet is slanted, right side low */}
+                        <Limb d="M-8.6 -52.6 L-15.6 -47.6" w={5.4} fill={AV_TRIBE_SKIN} />
+                        <Limb d="M-15.6 -47.6 L-10.6 -50.8" w={5.4} fill={AV_TRIBE_SKIN} />
+                        {wrapOn(-14.6, -48.3, -11.4, -50.3, 2)}
+                        <Limb d="M8.6 -52.6 L16 -42" w={5.4} fill={AV_TRIBE_SKIN} />
+                        <Limb d="M16 -42 L10.8 -28.6" w={5.4} fill={AV_TRIBE_SKIN} />
+                        {wrapOn(14.6, -38.4, 11.4, -30.4)}
+                        <g transform="translate(0 -39) rotate(9)"><ScrollSheet /></g>
+                        {glove(-10.4, -50.8)}
+                        {glove(10.4, -27.2)}
                     </g>
-                </g>
+                ) : (
+                    <g>
+                        {armFx}
+                        <Limb d="M8.6 -52.6 L15.4 -43.4" w={5.4} fill={AV_TRIBE_SKIN} />
+                        {wrapOn(11.6, -48.2, 15, -43.7, 2)}
+                        <g>
+                            {wristFx}
+                            {boomerang && <g>{boomerangFx}<g>{gripTip && boomerangRot}<Boomerang x={GRIP_AT[0]} y={GRIP_AT[1]} r={GRIP_R} s={boomerangS} grip={GRIP_TIP} /></g></g>}
+                            {glove(15.9, -42.2)}
+                        </g>
+                    </g>
+                )}
             </g>
-            {/* head: wolf-tail ponytail, shaved sides, level brows */}
-            <path d="M-1.4 -70.6 C-4 -80 -14 -80 -15.6 -68 C-16.4 -62 -15 -58 -13.6 -55.6 C-13 -62 -12 -68 -8.6 -70.6 C-6 -72 -3.4 -71.6 -1.4 -70.6 Z" {...F} fill={AV_HAIR} strokeWidth={1.1} />
-            <circle cx={0} cy={-62.6} r={8.8} {...F} fill={AV_TRIBE_SKIN} />
-            <path d="M-8.2 -68 Q-9.6 -62.6 -8.4 -58.6 L-6.6 -60.6 Q-7.4 -64.4 -6.6 -67.6 Z M8.2 -68 Q9.6 -62.6 8.4 -58.6 L6.6 -60.6 Q7.4 -64.4 6.6 -67.6 Z" fill={AV_HAIR} stroke="none" opacity={0.22} />
-            <path d="M-4.6 -67.2 C-3.8 -72.6 3.8 -72.6 4.6 -67.2 C2.4 -68.6 -2.4 -68.6 -4.6 -67.2 Z" {...F} fill={AV_HAIR} strokeWidth={1} />
-            <path d="M-3.2 -71.6 L-0.4 -70" stroke="var(--sc-accent)" strokeWidth={1.7} strokeLinecap="round" fill="none" />
-            <circle cx={-3.2} cy={-62.8} r={1.15} {...DOT} />
-            <circle cx={3.2} cy={-62.8} r={1.15} {...DOT} />
-            <path d="M-5.2 -65.6 L-1.8 -64.6 M5.2 -65.6 L1.8 -64.6" {...L} strokeWidth={1} />
-            <path d="M-1.8 -58.6 H1.8" {...L} strokeWidth={0.9} />
+            {/* head: wolf-tail ponytail, shaved sides, level brows (tilted toward the scroll while he reads) */}
+            <g transform={scroll ? 'rotate(2 0 -54)' : undefined}>
+                <path d="M-1.4 -70.6 C-4 -80 -14 -80 -15.6 -68 C-16.4 -62 -15 -58 -13.6 -55.6 C-13 -62 -12 -68 -8.6 -70.6 C-6 -72 -3.4 -71.6 -1.4 -70.6 Z" {...F} fill={AV_HAIR} strokeWidth={1.1} />
+                <circle cx={0} cy={-62.6} r={8.8} {...F} fill={AV_TRIBE_SKIN} />
+                <path d="M-8.2 -68 Q-9.6 -62.6 -8.4 -58.6 L-6.6 -60.6 Q-7.4 -64.4 -6.6 -67.6 Z M8.2 -68 Q9.6 -62.6 8.4 -58.6 L6.6 -60.6 Q7.4 -64.4 6.6 -67.6 Z" fill={AV_HAIR} stroke="none" opacity={0.22} />
+                <path d="M-4.6 -67.2 C-3.8 -72.6 3.8 -72.6 4.6 -67.2 C2.4 -68.6 -2.4 -68.6 -4.6 -67.2 Z" {...F} fill={AV_HAIR} strokeWidth={1} />
+                <path d="M-3.2 -71.6 L-0.4 -70" stroke="var(--sc-accent)" strokeWidth={1.7} strokeLinecap="round" fill="none" />
+                {(() => {
+                    // reading: the eyes drop a little and look across to the scroll
+                    const eyes = (
+                        <g transform={scroll ? 'translate(0 1)' : undefined}>
+                            <circle cx={-3.2} cy={-62.8} r={1.15} {...DOT} />
+                            <circle cx={3.2} cy={-62.8} r={1.15} {...DOT} />
+                        </g>
+                    )
+                    return scroll && eyesWrap ? eyesWrap(eyes) : eyes
+                })()}
+                <path d="M-5.2 -65.6 L-1.8 -64.6 M5.2 -65.6 L1.8 -64.6" {...L} strokeWidth={1} />
+                <path d="M-1.8 -58.6 H1.8" {...L} strokeWidth={0.9} />
+            </g>
         </P>
     )
 }
 
-/** Katara, facing front, ~68 tall: blue Water Tribe tunic with white trim and her necklace, the two hair loops framing
- *  her face and a braid down her back. `steer` raises her front hand (at 14.2, −43.2) to hold Appa's reins. */
+/** Katara, facing front, ~68 tall, after the model sheet: a medium-blue Water Tribe wrap dress to mid-calf (a slit up one side, a fluffy white fur hem, a wide white sash,
+ *  a white crossover collar), short light-blue sleeves over dark slate forearm sleeves and leggings, grey boots with fur cuffs, a dark choker with a pale-blue pendant,
+ *  the two hair loops framing her face and a braid down her back. `steer` raises her front hand (at 14.2, −43.2) to hold Appa's reins. */
 export function Katara({ steer = false, armWrap, ...p }: PlaceProps & {
     steer?: boolean
     /** a bending arm: her right-hand sleeve (our right) drawn stretched out sideways (shoulder at 7.8, −48.6; hand at 24.6, −46), wrapped by this so a scene can rotate it about the shoulder */
     armWrap?: (arm: ReactNode) => ReactNode
 }) {
-    const sleeve = (sx: 1 | -1) => (
-        <>
-            <Limb d={`M${7.8 * sx} -48.6 L${11.4 * sx} -33`} w={5.2} fill={AV_BLUE} />
-            <Limb d={`M${11 * sx} -35.6 L${11.4 * sx} -33.6`} w={5.8} fill={AV_TRIM} />
-            <circle cx={11.8 * sx} cy={-31} r={2.2} {...F} fill={AV_TRIBE_SKIN} strokeWidth={1.1} />
-        </>
-    )
+    /** an arm from the shoulder (x1,y1) to the wrist (x2,y2): a short, wide, light-blue sleeve with a pale hem, a dark slate sleeve over the forearm, a bare hand */
+    const arm = (x1: number, y1: number, x2: number, y2: number) => {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy)
+        const at = (t: number) => `${(x1 + dx * t).toFixed(2)} ${(y1 + dy * t).toFixed(2)}`
+        return (
+            <>
+                <Limb d={`M${at(0.42)} L${x2} ${y2}`} w={4.8} fill={AV_SLATE} />
+                <Limb d={`M${x1} ${y1} L${at(0.4)}`} w={6.6} fill={AV_BLUE} />
+                <path d={`M${(x1 + dx * 0.4 + (dy / len) * 3.3).toFixed(2)} ${(y1 + dy * 0.4 - (dx / len) * 3.3).toFixed(2)} L${(x1 + dx * 0.4 - (dy / len) * 3.3).toFixed(2)} ${(y1 + dy * 0.4 + (dx / len) * 3.3).toFixed(2)}`} fill="none" stroke="currentColor" strokeWidth={2.4} />
+                <path d={`M${(x1 + dx * 0.4 + (dy / len) * 3.3).toFixed(2)} ${(y1 + dy * 0.4 - (dx / len) * 3.3).toFixed(2)} L${(x1 + dx * 0.4 - (dy / len) * 3.3).toFixed(2)} ${(y1 + dy * 0.4 + (dx / len) * 3.3).toFixed(2)}`} fill="none" stroke={AV_TRIM} strokeWidth={1.1} />
+                <circle cx={x2 + (dx / len) * 2.2} cy={y2 + (dy / len) * 2.2} r={2.2} {...F} fill={AV_TRIBE_SKIN} strokeWidth={1.1} />
+            </>
+        )
+    }
+    const sleeve = (sx: 1 | -1) => arm(7.8 * sx, -48.6, 11.4 * sx, -33)
+    /** a fluffy white fur trim: a band whose lower edge is a row of soft bumps, `halfW` out each side of its middle, its top edge following a gentle curve of depth `curve` */
+    const fur = (halfW: number, yTop: number, curve: number, n: number, h = 1.8) => {
+        const yAt = (x: number, off: number) => yTop + off + curve * (1 - (x / halfW) ** 2)
+        const step = (2 * halfW) / n
+        let d = `M${-halfW} ${yTop} Q0 ${yTop + 2 * curve} ${halfW} ${yTop} L${halfW} ${yAt(halfW, h)}`
+        for (let i = 0; i < n; i++) {
+            const x0 = halfW - i * step, x1 = x0 - step, xm = (x0 + x1) / 2
+            d += ` Q${xm.toFixed(2)} ${(yAt(xm, h) + 1.7).toFixed(2)} ${x1.toFixed(2)} ${yAt(x1, h).toFixed(2)}`
+        }
+        return <path d={d + ' Z'} {...F} fill={AV_TRIM} strokeWidth={0.9} />
+    }
     const boot = (sx: 1 | -1) => (
         <>
-            <ellipse cx={4.8 * sx} cy={-2.4} rx={4.4} ry={2.6} {...F} fill={AV_BOOT} strokeWidth={1.1} />
-            <path d={`M${4.8 * sx - 4} -5.4 Q${4.8 * sx} -3.8 ${4.8 * sx + 4} -5.4 L${4.8 * sx + 3.6} -3.4 Q${4.8 * sx} -1.8 ${4.8 * sx - 3.6} -3.4 Z`} {...F} fill={AV_TRIM} strokeWidth={0.9} />
+            <ellipse cx={4.8 * sx} cy={-2.4} rx={4.5} ry={2.6} {...F} fill={AV_BLUE_D} strokeWidth={1.1} />
+            <g transform={`translate(${4.8 * sx} 0)`}>{fur(3.9, -6.4, 0.6, 3, 1.5)}</g>
         </>
     )
     return (
@@ -257,31 +348,24 @@ export function Katara({ steer = false, armWrap, ...p }: PlaceProps & {
                 <ellipse key={i} cx={cx} cy={cy} rx={2.5} ry={2.9} {...F} fill={AV_HAIR} strokeWidth={1} />
             ))}
             <circle cx={12.1} cy={-31.2} r={1.6} {...F} fill="var(--sc-accent)" strokeWidth={0.9} />
-            <Limb d="M-4.4 -19 V-5.8" w={6} fill={AV_BLUE} />
-            <Limb d="M4.4 -19 V-5.8" w={6} fill={AV_BLUE} />
+            {/* dark slate leggings under the dress */}
+            <Limb d="M-4.4 -15 V-6.4" w={5.6} fill={AV_SLATE} />
+            <Limb d="M4.4 -15 V-6.4" w={5.6} fill={AV_SLATE} />
             {boot(-1)}{boot(1)}
-            {/* tunic, belt, white hem and collar */}
-            <path d="M-8 -50 Q0 -53.6 8 -50 L10 -35 L13 -21 Q0 -17.6 -13 -21 L-10 -35 Z" {...F} fill={AV_BLUE} />
-            <path d="M3.4 -52 Q6 -51.6 8 -50 L10 -35 L13 -21 Q8 -19.2 4 -18.6 Z" {...SHADE} />
-            <path d="M-13.2 -22 Q0 -18.4 13.2 -22 L13 -19.2 Q0 -15.6 -13 -19.2 Z" {...F} fill={AV_TRIM} strokeWidth={1} />
-            <path d="M-10 -34 Q0 -31 10 -34 L9.8 -31.2 Q0 -28.2 -9.8 -31.2 Z" {...F} fill={AV_BLUE_D} strokeWidth={1.1} />
-            <path d="M-7.6 -50.6 Q0 -47 7.6 -50.6 L8.2 -48 Q0 -44 -8.2 -48 Z" {...F} fill={AV_TRIM} strokeWidth={0.9} />
-            <path d="M-3.2 -48.6 Q0 -42.6 3.2 -48.6" {...L} strokeWidth={0.8} />
-            <circle cx={0} cy={-43.4} r={1.7} {...F} fill={AV_ARROW} strokeWidth={0.8} />
+            {/* the dress: a medium-blue wrap down to mid-calf, a slit up one side showing the leggings, a fluffy white fur hem, a wide white sash and a white crossover collar */}
+            <path d="M-8 -50 Q0 -53.6 8 -50 L10 -35 L12.8 -13.4 Q0 -10.6 -12.8 -13.4 L-10 -35 Z" {...F} fill={AV_DRESS} />
+            <path d="M3.4 -52 Q6 -51.6 8 -50 L10 -35 L12.8 -13.4 Q8 -12.2 4 -11.8 Z" {...SHADE} />
+            <path d="M-9.7 -27 L-12.2 -13.2 L-7.4 -12.2 Z" {...F} fill={AV_SLATE} strokeWidth={0.9} />
+            {fur(12.9, -14.2, 1.5, 7)}
+            <path d="M-10.6 -36.4 Q0 -33.4 10.6 -36.4 L10.2 -30.6 Q0 -27.6 -10.2 -30.6 Z" {...F} fill={AV_TRIM} strokeWidth={1.1} />
+            <Limb d="M5.4 -50 L-0.4 -43.6" w={3.8} fill={AV_TRIM} />
+            <Limb d="M-5.4 -50 Q-1.4 -42.4 8.4 -36" w={4.2} fill={AV_TRIM} />
+            {/* the dark choker and its pale-blue pendant */}
+            <path d="M-4.8 -50.2 Q0 -47.4 4.8 -50.2" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" />
+            <path d="M-4.8 -50.2 Q0 -47.4 4.8 -50.2" fill="none" stroke={AV_PAD} strokeWidth={1.1} strokeLinecap="round" />
+            <circle cx={0} cy={-47.4} r={1.6} {...F} fill={AV_STONE} strokeWidth={0.9} />
             {sleeve(-1)}
-            {steer ? (
-                <>
-                    <Limb d="M7.8 -48.6 L13.4 -44" w={5.2} fill={AV_BLUE} />
-                    <Limb d="M12.2 -45 L13.4 -44" w={5.8} fill={AV_TRIM} />
-                    <circle cx={14.2} cy={-43.2} r={2.2} {...F} fill={AV_TRIBE_SKIN} strokeWidth={1.1} />
-                </>
-            ) : armWrap ? armWrap(
-                <>
-                    <Limb d="M7.8 -48.6 L22.6 -46.4" w={5.2} fill={AV_BLUE} />
-                    <Limb d="M20.8 -46.7 L22.6 -46.4" w={5.8} fill={AV_TRIM} />
-                    <circle cx={24.8} cy={-46} r={2.2} {...F} fill={AV_TRIBE_SKIN} strokeWidth={1.1} />
-                </>
-            ) : sleeve(1)}
+            {steer ? arm(7.8, -48.6, 13.4, -44) : armWrap ? armWrap(arm(7.8, -48.6, 22.6, -46.4)) : sleeve(1)}
             {/* head: hair cap, two loops, calm face */}
             <circle cx={0} cy={-58.6} r={8.6} {...F} fill={AV_TRIBE_SKIN} />
             <path d="M-9.2 -58 C-10.6 -70.6 10.6 -70.6 9.2 -58 C7.8 -61.8 4.4 -63.6 0 -63.6 C-4.4 -63.6 -7.8 -61.8 -9.2 -58 Z" {...F} fill={AV_HAIR} strokeWidth={1.2} />

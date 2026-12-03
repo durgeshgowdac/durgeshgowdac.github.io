@@ -1,10 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════
    ELEMENT MARKS — the row of four marks on the hackathon cards (with its touch label) and the loading spinner built from the same marks.
-   Imported by ElementMarksPicker and ElementSpinner, so it loads wherever either appears. Nature = Avatar elements, Space = Star Wars emblems.
+   Imported by ElementMarksPicker and ElementSpinner, so it loads wherever either appears. Nature = Avatar elements, Space = The Owl House glyphs.
 ═══════════════════════════════════════════════════════════════ */
 
-/* Star Wars faction colours (Space mode), tuned for the dark theme: Imperial stark grey, Rebel red, Jedi gold, Sith crimson */
-:root { --mark-empire: #d6d7de; --mark-rebel: #eb2a2f; --mark-jedi: #e3b341; --mark-sith: #c2162a; }
+/* The Owl House glyph glows (Space mode), tuned for the dark theme: Light gold, Ice sky-blue, Plant green, Fire orange; the glyphs themselves are drawn in near-black ink */
+:root { --mark-light: #f7d95c; --mark-ice: #6fd2f6; --mark-plant: #94dc50; --mark-fire: #ff8a40; --mark-ink: #0b0b12; --mark-core: #ffffff; }   /* glow colours; the line-work is --mark-ink */
+/* the loading spinner's centre owl (Space mode), sampled from the owl reference: dark head and wings, light tan face, darker tan body, mid brown eyes and beak; --owl-glow is its golden halo (the Light glyph's gold) */
+:root { --owl-dark: #47261e; --owl-face: #b57c54; --owl-body: #996041; --owl-eye: #996041; --owl-glow: var(--mark-light); }
 
 /* ── The row, on a card ── */
 .element-marks {
@@ -66,20 +68,22 @@
 }
 @keyframes element-label-in { from { opacity: 0; transform: translateY(4px); } }
 
-/* ── The loading spinner: the four marks on a turning ring, each counter-rotating so it stays upright ── */
+/* ── The loading spinner: the four marks on a turning ring, each counter-rotating so it stays upright, and one big mark held still in the middle ── */
 /* While the loading screen is up, the page is one screen tall: <main> takes whatever the footer leaves, so the footer sits at the bottom edge
    (visible, no scrolling) and the spinner is centred in the space above it. Scoped with :has() so no other page's layout changes. */
 body:has(.route-loading) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 body:has(.route-loading) > main { flex: 1 0 auto; display: grid; }
-.route-loading { min-height: 320px; display: grid; place-items: center; }
+.route-loading { min-height: 480px; display: grid; place-items: center; padding: 24px 0 56px; }
 .element-spinner {
-    --r: 42px; --m: 32px; --turn: 8s;
-    position: relative; width: 124px; color: var(--sc-line);
+    /* everything scales from one size, --S (the ring's diameter), so the ring, its marks, the centre mark and the caption stay in proportion */
+    --S: clamp(240px, 68vw, 340px);
+    --r: calc(var(--S) * 0.37); --m: calc(var(--S) * 0.23); --turn: 8s;
+    position: relative; width: var(--S); height: var(--S); color: var(--sc-line);
 }
-.element-spinner-ring { position: relative; width: 124px; height: 124px; animation: element-spin var(--turn) linear infinite; }
+.element-spinner-ring { position: absolute; inset: 0; animation: element-spin var(--turn) linear infinite; }
 .element-spinner-ring::before {   /* the track the marks ride on */
-    content: ''; position: absolute; inset: calc(62px - var(--r));
-    border: 1px dashed var(--card-border); border-radius: 50%;
+    content: ''; position: absolute; inset: calc(var(--S) / 2 - var(--r));
+    border: 1.5px dashed var(--card-border); border-radius: 50%;
 }
 .element-spinner-set { position: absolute; inset: 0; }
 .element-spinner-mark {
@@ -91,16 +95,37 @@ body:has(.route-loading) > main { flex: 1 0 auto; display: grid; }
     animation-delay: calc(var(--i) * -0.6s);
 }
 .element-spinner-mark svg { display: block; width: 100%; height: 100%; animation: element-spin var(--turn) linear infinite reverse; }
+/* the centre mark: exactly the ring's centre, never turning; the two themes' marks share the spot and crossfade with the theme */
+.element-spinner-center { position: absolute; inset: 0; pointer-events: none; }
+.element-spinner-core { position: absolute; inset: 0; display: grid; place-items: center; }
+.element-spinner-core svg { display: block; height: calc(var(--S) * 0.36); width: auto; animation: element-breathe 3.6s ease-in-out infinite; }
+/* the owl: centred in the ring and outside it, so it neither turns nor counter-turns; sized from --S so its corners stay clear of the marks' inner edge */
+.element-spinner-owl {
+    position: absolute; left: 50%; top: 50%; width: calc(var(--S) * 0.30); height: calc(var(--S) * 0.385); transform: translate(-50%, -50%);
+    animation: element-owl-bob 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 calc(var(--S) * 0.032) color-mix(in srgb, var(--owl-glow) 60%, transparent));   /* the glow hugging the outline */
+}
+.element-spinner-owl::before {   /* the wider golden haze behind it, breathing slowly */
+    content: ''; position: absolute; inset: -30%; z-index: -1; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--owl-glow) 34%, transparent) 0%, color-mix(in srgb, var(--owl-glow) 14%, transparent) 45%, transparent 70%);
+    animation: element-owl-glow 3.2s ease-in-out infinite;
+}
+.element-spinner-owl svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.element-spinner-owl-eye { transform-box: fill-box; transform-origin: center; animation: element-owl-blink 5.5s ease-in-out infinite; }
 /* the Space set is normally paused while hidden (scenery.css); here a paused counter-spin would drift out of step with the ring, so keep both running */
 .element-spinner .scene-nature, .element-spinner .scene-nature *,
 .element-spinner .scene-space, .element-spinner .scene-space * { animation-play-state: running !important; }
 .element-spinner-label {
     /* hangs below the ring instead of sitting in the flow, so the RING is what's centred on the screen, not ring + caption */
-    position: absolute; top: calc(100% + 18px); left: 0; right: 0; text-align: center;
-    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg3);
+    position: absolute; top: calc(100% + 28px); left: 0; right: 0; text-align: center;
+    font-family: var(--font-mono); font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg3);
 }
 @keyframes element-spin { to { transform: rotate(360deg); } }
 @keyframes element-chase { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes element-owl-bob { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 2px)); } }
+@keyframes element-owl-glow { 0%, 100% { opacity: 0.7; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+@keyframes element-owl-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes element-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) {
-    .element-spinner-ring, .element-spinner-mark, .element-spinner-mark svg, .element-mark-label { animation: none !important; }
+    .element-spinner-ring, .element-spinner-mark, .element-spinner-mark svg, .element-spinner-core svg, .element-spinner-owl, .element-spinner-owl::before, .element-spinner-owl-eye, .element-mark-label { animation: none !important; }
 }

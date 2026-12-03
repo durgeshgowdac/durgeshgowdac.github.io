@@ -9,7 +9,7 @@ import '@/app/styles/element-marks.css'
  * again, tap anywhere else, press Esc, or wait a few seconds on touch and it closes. A mouse also opens it on hover. Hover alone is what the old
  * `title` tooltip gave, and a phone has no hover — this is what that was missing.
  *
- * Takes already-drawn marks, so it knows nothing about Avatar or Star Wars; CardElementMarks does the drawing.
+ * Takes already-drawn marks, so it knows nothing about Avatar or The Owl House; CardElementMarks does the drawing.
  * Both sets stay in the DOM and crossfade (.scene-nature / .scene-space), and only the visible one can be tapped or tabbed to.
  */
 

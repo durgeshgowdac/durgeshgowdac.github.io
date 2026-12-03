@@ -59,7 +59,8 @@ const [RAISE, COCK, FOLLOW] = [-100, -126, -34]
 const REL = R2 + (S1 - R2) * timeAt((REL_ANGLE - COCK) / (FOLLOW - COCK), SWING)   // seconds: the release, part-way through the sweep, as the arm is speeding up
 const FLIGHT = 4.7
 const CATCH = REL + FLIGHT
-const FLIGHT_SPLINE: Spline = [0.2, 0.4, 0.35, 1]      // fast off the hand, then braking hard and hovering into the hand (a real boomerang spends its speed and lies over)
+const FLIGHT_SPLINE: Spline = [0.1, 0.03, 0.3, 1]      // leaves at the hand's own pace, whips up to speed in the first ~0.2 s, then brakes hard and hovers into the hand (a real boomerang spends its speed and lies over)
+const SPIN_SPLINE: Spline = [0.08, 0.05, 0.3, 1]       // the spin starts at the rate the wrist was already turning it, builds, then dies away to nothing as it settles into the hand
 
 /* ── Sokka's wrist: the hand (and the boomerang in it) can rotate about the wrist, inside the arm's own swing ──
    cocked back as the hand goes up, snapping through at the release, a little give at the catch. */
@@ -233,10 +234,11 @@ export function SokkaThrow() {
                             values={`${REL_ROT};${REL_ROT};${CATCH_ROT - 360 * SPINS};${CATCH_ROT - 360 * SPINS}`}
                             keyTimes={`0;${k(REL)};${k(CATCH)};1`}
                             calcMode="spline"
-                            keySplines="0 0 1 1;0.12 0.55 0.3 1;0 0 1 1"
+                            keySplines={`0 0 1 1;${sp(SPIN_SPLINE)};0 0 1 1`}
                             {...loop}
                         />
-                        <Boomerang x={0} y={0} r={0} s={BOOM_S * s} />
+                        {/* flipped, like the held one (Sokka's raised hand is mirrored): the blade is not symmetrical, so a mirror image is not the same as a turned copy */}
+                        <Boomerang x={0} y={0} r={0} s={BOOM_S * s} flip />
                     </g>
                 </g>
             </g>

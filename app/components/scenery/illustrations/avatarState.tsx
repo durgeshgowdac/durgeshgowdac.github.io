@@ -1,5 +1,6 @@
 /** Aang in the Avatar State: lifted off the ground, upright, arms eased out and down, eyes and arrows blazing white. Nature world only. */
-import { AV_ARROW, AV_ORANGE, AV_SKIN, AV_YELLOW } from './avatarPalette'
+import { AangLeg, AangShawl, AangSleeve, AangTunic } from './aangClothes'
+import { AV_ARROW, AV_SKIN } from './avatarPalette'
 import { F, L, Limb, P, SHADE, type PlaceProps } from './core'
 
 /** the white-blue the eyes and arrows blaze with (the glass token pushed towards white) and the soft blue of their halos */
@@ -21,19 +22,13 @@ export function AangAvatarState(p: PlaceProps) {
     )
     return (
         <P {...p}>
-            <Limb d="M-3 -18 L-2.4 -5.4" w={6.6} fill={AV_ORANGE} />
-            <Limb d="M3 -18 L2.4 -5.4" w={6.6} fill={AV_ORANGE} />
-            <ellipse cx={-2.4} cy={-2.4} rx={2.6} ry={3.4} {...F} fill={AV_SKIN} strokeWidth={1.1} />
-            <ellipse cx={2.4} cy={-2.4} rx={2.6} ry={3.4} {...F} fill={AV_SKIN} strokeWidth={1.1} />
-            <circle cx={-2.4} cy={-1} r={4.4} fill={HALO} stroke="none" opacity={0.25} /><circle cx={2.4} cy={-1} r={4.4} fill={HALO} stroke="none" opacity={0.25} />
-            <path d="M-2.4 -0.4 l-1 -2 h2 Z M2.4 -0.4 l-1 -2 h2 Z" fill={LIT} stroke="none" />
-            <path d="M-7 -37 Q0 -40.4 7 -37 L8.2 -18 Q0 -14.6 -8.2 -18 Z" {...F} fill={AV_YELLOW} />
-            <path d="M3 -38.6 Q5.4 -38.2 7 -37 L8.2 -18 Q5 -16.6 3.4 -16.6 Z" {...SHADE} />
-            <path d="M-8.4 -21.4 Q0 -18 8.4 -21.4 L8 -17.6 Q0 -14.2 -8 -17.6 Z" {...F} fill={AV_ORANGE} strokeWidth={1.1} />
-            <Limb d="M-5.6 -36.2 L5.6 -22.4" w={4.6} fill={AV_ORANGE} />
-            <Limb d="M-6.6 -35 L-17.6 -26.4" w={5} fill={AV_YELLOW} />
+            <AangLeg hip={[-3, -18]} ankle={[-2.6, -9]} x={-2.6} />
+            <AangLeg hip={[3, -18]} ankle={[2.6, -9]} x={2.6} />
+            <AangTunic />
+            <AangSleeve a={[-6.6, -35]} b={[-17.6, -26.4]} />
+            <AangSleeve a={[6.6, -35]} b={[17.6, -26.4]} />
+            <AangShawl />
             {hand(-18.4, -25.2)}
-            <Limb d="M6.6 -35 L17.6 -26.4" w={5} fill={AV_YELLOW} />
             {hand(18.4, -25.2)}
             <g transform="rotate(-5 0 -42)">
                 <ellipse cx={-9} cy={-47} rx={1.8} ry={2.6} {...F} fill={AV_SKIN} strokeWidth={1.1} />

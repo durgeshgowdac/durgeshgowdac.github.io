@@ -124,6 +124,56 @@
   color: var(--sc-line);
   pointer-events: none;
 }
+/* The mark is a button with a hover label (CardMarkLabel): the wrapper takes the old svg's place, one button per world sits stacked inside it
+   (.scene-nature / .scene-space crossfade them), and the svg fills the button. The label copies the ElementMarks label (styles/element-marks.css):
+   mono name over a one-line hint, a pointer to the mark, opened by hover, tap or keyboard focus. */
+.card-mark-wrap { position: absolute; top: 18px; right: 18px; width: 64px; height: 58px; }
+.card-mark-btn {
+  position: absolute; inset: 0;
+  display: block; padding: 0; margin: 0; border: 0; background: none;
+  color: var(--sc-line); font: inherit; text-align: left;
+  cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.card-mark-btn .card-mark {
+  position: static; display: block; width: 100%; height: 100%;
+  transition: transform var(--t) var(--ease);
+}
+.card-mark-btn[data-on] .card-mark { transform: translateY(-2px); }
+@media (hover: hover) { .card-mark-btn:hover .card-mark { transform: translateY(-2px); } }
+.card-mark-btn:focus-visible { outline: 2px solid var(--fg2); outline-offset: 4px; border-radius: 8px; }
+.card-mark-label {
+  position: absolute; z-index: 6;
+  top: calc(100% + 10px); right: 0;
+  width: max-content; max-width: min(250px, calc(100vw - 56px));
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 9px 13px 10px;
+  background: var(--bg);
+  border: 1px solid var(--fg3);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  text-align: left; white-space: normal;
+  pointer-events: none;
+  animation: card-mark-label-in 0.16s var(--ease);
+}
+.card-mark-label strong {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg);
+}
+.card-mark-label span { font-size: 0.8rem; line-height: 1.4; color: var(--fg2); }
+.card-mark-label::after {   /* the pointer, up at the centre of the mark */
+  content: ''; position: absolute; top: -6px; right: calc(32px - 5px);
+  width: 9px; height: 9px;
+  background: var(--bg);
+  border-left: 1px solid var(--fg3); border-top: 1px solid var(--fg3);
+  transform: rotate(45deg);
+}
+@keyframes card-mark-label-in { from { opacity: 0; transform: translateY(-4px); } }
+/* The UV blacklight mark (Conferences, Space): the beam, the glow at the lens and the hidden emblem switch on together, then off, on a slow loop (about a
+   second to fade each way, so nothing flashes). The lit state is the plain style, so with reduced motion — where animations collapse to one instant —
+   the mark simply stays lit. */
+.uv-on { animation: card-uv-on 5.4s ease-in-out infinite; }
+@keyframes card-uv-on { 0%, 7% { opacity: 0; } 22%, 66% { opacity: 1; } 80%, 100% { opacity: 0; } }
 
 .about-section {
   background: var(--card-bg);

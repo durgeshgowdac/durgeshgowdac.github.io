@@ -34,6 +34,8 @@ def inline_css(path):
 CSS = inline_css(os.path.join(REPO, 'app', 'globals.css'))
 # element-marks.css is imported by the components that use it, not by globals.css; the faction colours (--mark-empire …) live there
 CSS += '\n' + inline_css(os.path.join(REPO, 'app', 'styles', 'element-marks.css'))
+# watermarks.css likewise: the four nation emblems take every fill (.fn-disc, .ek-gold, .an-pale, .wt-navy …) from it, so without it they bake with fill:none and come out blank
+CSS += '\n' + inline_css(os.path.join(REPO, 'app', 'styles', 'watermarks.css'))
 FONTS = ''
 for fam, files in {'DM Mono': [('300', 'normal', 'dm-mono-latin-300-normal'), ('300', 'italic', 'dm-mono-latin-300-italic'), ('400', 'normal', 'dm-mono-latin-400-normal'), ('500', 'normal', 'dm-mono-latin-500-normal')],
                    'DM Serif Display': [('400', 'normal', 'dm-serif-display-latin-400-normal'), ('400', 'italic', 'dm-serif-display-latin-400-italic')]}.items():
@@ -61,21 +63,25 @@ BAKE_JS = r"""
     return COLOR.has(prop) ? toHex(r) : r;
   };
   // 1. anything a stylesheet class does (speech-bubble text, show/hide rules) becomes plain style, then the class goes
-  const BASE = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity', 'fill-opacity', 'stroke-opacity', 'display', 'visibility'];
+  const BASE = ['fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'stroke-dashoffset', 'opacity', 'fill-opacity', 'stroke-opacity', 'display', 'visibility'];
   const TEXT = ['font-family', 'font-size', 'font-weight', 'font-style', 'letter-spacing', 'text-anchor', 'paint-order'];
-  const SKIP = { opacity: '1', 'fill-opacity': '1', 'stroke-opacity': '1', display: 'inline', visibility: 'visible', 'stroke-dasharray': 'none' };
+  const SKIP = { opacity: '1', 'fill-opacity': '1', 'stroke-opacity': '1', display: 'inline', visibility: 'visible', 'stroke-dasharray': 'none', 'stroke-dashoffset': '0px' };
+  // (read every element's style first and only then drop the classes: a rule like `.wm .fn-disc` needs its ancestor's class while the children are read)
+  const todo = [];
   for (const el of svg.querySelectorAll('[class]')) {
     if (el.namespaceURI !== NS) continue;
     const tag = el.tagName.toLowerCase(), cs = getComputedStyle(el);
     const props = tag === 'g' ? ['display', 'visibility', 'opacity'] : (tag === 'text' || tag === 'tspan') ? BASE.concat(TEXT) : BASE;
-    const add = props.map(p => [p, cs.getPropertyValue(p)]).filter(([p, v]) => v && SKIP[p] !== v).map(([p, v]) => `${p}:${v}`).join(';');
+    todo.push([el, props.map(p => [p, cs.getPropertyValue(p)]).filter(([p, v]) => v && SKIP[p] !== v).map(([p, v]) => `${p}:${v}`).join(';')]);
+  }
+  for (const [el, add] of todo) {
     if (add) el.setAttribute('style', (el.getAttribute('style') ? el.getAttribute('style') + ';' : '') + add);
     el.removeAttribute('class');
   }
   // 2. every var() / color-mix() / currentColor left in an attribute or style becomes a hex colour
   for (const el of svg.querySelectorAll('*')) {
     if (el === probe) continue;
-    for (const a of ['fill', 'stroke', 'stop-color', 'color']) {
+    for (const a of ['fill', 'stroke', 'stop-color', 'color', 'font-family']) {
       const v = el.getAttribute(a); if (v && needs(v)) el.setAttribute(a, resolve(a, v, el));
     }
     const st = el.getAttribute('style');
@@ -164,7 +170,7 @@ with sync_playwright() as p:
         bk = Baker(browser); dirty = 0
         for g in data['groups']:
             for part in g['parts']:
-                b = bk.bake(part['svg'], part['theme'], marks=g['marks']); baked[(part['id'], part['theme'])] = b; dirty += b['left']
+                b = bk.bake(part['svg'], part['theme'], marks=g['marks'], view=part.get('view')); baked[(part['id'], part['theme'])] = b; dirty += b['left']
                 if 'parts' in STEPS:
                     write(f"{OUT}/parts/{part['theme']}/{part['id']}.svg", b['svg'])
                     if part['home']: png_of(browser, b['svg'], b['w'], b['h'], f"{OUT}/parts/{part['theme']}/{part['id']}.png")
@@ -176,7 +182,9 @@ with sync_playwright() as p:
         if 'sheets' in STEPS:
             for g in data['groups']:
                 for t in g['sheets']:
-                    items = [(i[4:] if g['marks'] else i, baked[(i, t)]) for i in g['ids']]
+                    world = 'nature' if t == 'light' else 'space'
+                    ids = [i for i in g['ids'] if g.get('worlds', {}).get(i, world) == world]   # a part that belongs to one world is only on that world's sheet
+                    items = [(i[4:] if g['marks'] else i, baked[(i, t)]) for i in ids]
                     small = g['marks']
                     svg, W, H = sheet(items, t, bk.colors[t], cols=min(len(items), 8 if len(items) > 12 else 6), cell=(110, 110) if small else (150, 150), art_h=84 if small else 112, kmax=3.5 if small else 2)
                     write(f"{OUT}/sheets/{g['id']}-{t}.svg", svg)
