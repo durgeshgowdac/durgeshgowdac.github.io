@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { EMAIL_ADDRESS } from '@/app/lib/contacts'
@@ -23,21 +23,26 @@ function syncThemeColor() {
   }
 }
 
+// The theme lives on <html data-theme> (set before paint by the blocking script in layout.tsx), so React reads it from
+// there instead of keeping a copy: no effect, no flash, and a saved "light" choice is picked up right after hydration.
+const themeListeners = new Set<() => void>()
+function subscribeTheme(onChange: () => void) {
+  themeListeners.add(onChange)
+  const mo = new MutationObserver(onChange)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  return () => { themeListeners.delete(onChange); mo.disconnect() }
+}
+const isDarkNow = () => document.documentElement.getAttribute('data-theme') === 'dark'
+
 export default function Header() {
-  // Defaults to true (Space/dark) to match the new default theme set by the
-  // blocking script in layout.tsx; the effect below immediately syncs this
-  // to whatever data-theme actually ended up on <html> (including a
-  // returning visitor's saved "light" choice).
-  const [dark, setDark] = useState(true)
+  // The server (and the first hydration pass) assume true (Space/dark), the default the blocking script sets.
+  const dark = useSyncExternalStore(subscribeTheme, isDarkNow, () => true)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const copyTimer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(copyTimer.current), [])
 
   useEffect(() => {
-    // The blocking script in app/layout.tsx already set data-theme on <html>
-    // before paint (to avoid a flash); this just syncs React state to match it.
-    setDark(document.documentElement.getAttribute('data-theme') === 'dark')
     syncThemeColor()
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -83,8 +88,8 @@ export default function Header() {
 
   const toggle = () => {
     const next = !dark
-    setDark(next)
     document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light')
+    themeListeners.forEach(notify => notify())
     syncThemeColor()
     try { localStorage.setItem('theme', next ? 'dark' : 'light') } catch { /* storage blocked: theme still applies for this visit */ }
   }

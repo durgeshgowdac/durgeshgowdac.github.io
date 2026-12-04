@@ -1,5 +1,5 @@
 /** Cai the Cabbage Merchant and his stall (Nature world, house style). Drawn from the show's descriptions and the supplied reference pictures — nothing traced. */
-import { AV_BOOT, AV_SKIN, AV_WOOD, AV_YELLOW } from './avatarPalette'
+import { AV_BOOT, AV_SKIN, AV_YELLOW } from './avatarPalette'
 import { DOT, F, L, Limb, P, SHADE, type PlaceProps } from './core'
 
 /** Earth Kingdom market colours: a dark cap and vest green, a mustard-khaki tunic, a deeper sash */

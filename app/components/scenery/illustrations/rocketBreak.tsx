@@ -1,5 +1,5 @@
 /** A rocket that comes apart in flight (Space): hero launch and the journey strip's cruise. */
-import { useId, type ReactNode } from 'react'
+import { Fragment, useId, type ReactNode } from 'react'
 import { DOT, GLOW, P, SHADE, WARM, type PlaceProps } from './core'
 import { Rocket } from './space'
 import { Cloud } from './nature'
@@ -163,7 +163,7 @@ function Plume({ len, wid, vac = false, embers = true }: { len: number; wid: num
     const flare = vac ? 1.75 : 1.08
     const L2 = vac ? len * 1.15 : len
     // one layer: three flicker frames (long & straight, short & leaning, long & leaning the other way)
-    const Layer = ({ l, w, fill, op, dur, phase }: { l: number; w: number; fill: typeof WARM; op: number; dur: number; phase: number }) => {
+    const renderLayer = ({ l, w, fill, op, dur, phase }: { l: number; w: number; fill: typeof WARM; op: number; dur: number; phase: number }) => {
         const A = plumeD(l, w, 0, flare), B = plumeD(l * 0.88, w * 1.07, w * 0.22, flare), C = plumeD(l * 1.08, w * 0.94, -w * 0.2, flare)
         return (
             <path d={A} {...fill} opacity={op}>
@@ -179,9 +179,9 @@ function Plume({ len, wid, vac = false, embers = true }: { len: number; wid: num
             <ellipse cx={0} cy={L2 * 0.16} rx={wid * 2.6} ry={L2 * 0.38} {...GLOW} opacity={0.14}>
                 <animate attributeName="opacity" values="0.1;0.18;0.12;0.17;0.1" dur="0.7s" repeatCount="indefinite" />
             </ellipse>
-            <Layer l={L2} w={wid * 1.5} fill={WARM} op={0.5} dur={0.46} phase={0.1} />
-            <Layer l={L2 * 0.8} w={wid} fill={WARM} op={0.95} dur={0.34} phase={0.22} />
-            <Layer l={L2 * 0.52} w={wid * 0.55} fill={GLOW} op={1} dur={0.27} phase={0.05} />
+            {renderLayer({ l: L2, w: wid * 1.5, fill: WARM, op: 0.5, dur: 0.46, phase: 0.1 })}
+            {renderLayer({ l: L2 * 0.8, w: wid, fill: WARM, op: 0.95, dur: 0.34, phase: 0.22 })}
+            {renderLayer({ l: L2 * 0.52, w: wid * 0.55, fill: GLOW, op: 1, dur: 0.27, phase: 0.05 })}
             {/* shock diamonds: tiny bright beads along the axis, lit one after another */}
             {!vac && diamonds.map((t, i) => (
                 <path key={i} d={`M0 ${f1(L2 * t - wid * 0.9)} L${f1(wid * 0.42 * (1 - i * 0.2))} ${f1(L2 * t)} L0 ${f1(L2 * t + wid * 0.9)} L${f1(-wid * 0.42 * (1 - i * 0.2))} ${f1(L2 * t)} Z`} {...GLOW} opacity={0.9}>
@@ -282,7 +282,7 @@ export function StagedRocket({ dur, ign, lift, sep1, sep2, fair, span = 0.11, st
     const fairAt = fair ?? (sep1 + sep2) / 2 + sec(0.4)
 
     // one engine's flame, hanging from (x, y): lights at `on` (the plume blooms over `grow` s), shuts down at `off` (it shrinks back into the nozzle over `taper` s)
-    const Flame = ({ x = 0, y = 0, on, off, len, wid, scaleUp, vac, grow = 0.6, taper = 0.35 }: { x?: number; y?: number; on: number; off: number; len: number; wid: number; scaleUp?: boolean; vac?: boolean; grow?: number; taper?: number }) => {
+    const renderFlame = ({ x = 0, y = 0, on, off, len, wid, scaleUp, vac, grow = 0.6, taper = 0.35 }: { x?: number; y?: number; on: number; off: number; len: number; wid: number; scaleUp?: boolean; vac?: boolean; grow?: number; taper?: number }) => {
         if (still) return null
         return (
             <g transform={`translate(${x} ${y})`}>
@@ -304,7 +304,7 @@ export function StagedRocket({ dur, ign, lift, sep1, sep2, fair, span = 0.11, st
     }
     // a stage that is let go. With `debris` it simply leaves the rocket at that instant (its copy in <StagedDebris/> takes over where it was);
     // without, it slides back (+y), turns a little and fades out.
-    const Away = ({ at, to, rot, c, children }: { at: number; to: [number, number]; rot: number; c: [number, number]; children: ReactNode }) => {
+    const renderAway = ({ at, to, rot, c, children }: { at: number; to: [number, number]; rot: number; c: [number, number]; children: ReactNode }) => {
         if (still) return <g>{children}</g>
         if (debris) {
             return (
@@ -328,7 +328,7 @@ export function StagedRocket({ dur, ign, lift, sep1, sep2, fair, span = 0.11, st
         )
     }
     // the small separation puffs: two jets either side of the seam, a moment of gas that thins out at once
-    const Puffs = ({ at, y }: { at: number; y: number }) => {
+    const renderPuffs = ({ at, y }: { at: number; y: number }) => {
         if (still) return null
         return (
             <g transform={`translate(0 ${y})`} opacity={0}>
@@ -350,7 +350,7 @@ export function StagedRocket({ dur, ign, lift, sep1, sep2, fair, span = 0.11, st
         )
     }
     // the fairing halves: swing apart at the base and turn outward (and fade, or leave to become debris)
-    const Half = ({ side }: { side: -1 | 1 }) => {
+    const renderHalf = ({ side }: { side: -1 | 1 }) => {
         const art = <HalfArt side={side} clipId={`sf${uid}`} />
         if (still) return <g>{art}</g>
         if (debris) {
@@ -382,28 +382,28 @@ export function StagedRocket({ dur, ign, lift, sep1, sep2, fair, span = 0.11, st
 
             {/* ── stage 3 + payload: the small upper stage, its own little bell (hidden in stage 2's top ring until it is let go), never dropped ── */}
             <g>
-                <Flame y={-55.5} on={sep2 + relight} off={burnOut ?? 1.5} len={15} wid={2.4} vac grow={1.3} />
+                {renderFlame({ y: -55.5, on: sep2 + relight, off: burnOut ?? 1.5, len: 15, wid: 2.4, vac: true, grow: 1.3 })}
                 <Stage3Art />
             </g>
             {/* ── the fairing, over the capsule, splits in two ── */}
-            <Half side={-1} />
-            <Half side={1} />
+            {renderHalf({ side: -1 })}
+            {renderHalf({ side: 1 })}
 
             {/* ── stage 2: its own flame; let go once it has done its burn ── */}
-            <Away at={sep2} to={[-4, 38]} rot={-7} c={[0, -48]}>
-                <Flame y={-32} on={sep1 + relight} off={sep2 - cut} len={26} wid={4.2} vac grow={1.3} />
+            {renderAway({ at: sep2, to: [-4, 38], rot: -7, c: [0, -48], children: <>
+                {renderFlame({ y: -32, on: sep1 + relight, off: sep2 - cut, len: 26, wid: 4.2, vac: true, grow: 1.3 })}
                 <Stage2Art />
-            </Away>
-            <Puffs at={sep1} y={-36} />
-            <Puffs at={sep2} y={-59} />
+            </> })}
+            {renderPuffs({ at: sep1, y: -36 })}
+            {renderPuffs({ at: sep2, y: -59 })}
 
             {/* ── stage 1: THREE engines with a flame each ── */}
-            <Away at={sep1} to={[3, 46]} rot={6} c={[0, -18]}>
-                <Flame x={-5.2} on={ign} off={sep1 - cutOuter} len={28} wid={2.3} scaleUp />
-                <Flame x={0} on={ign} off={sep1 - cut} len={40} wid={2.6} scaleUp />
-                <Flame x={5.2} on={ign} off={sep1 - cutOuter} len={28} wid={2.3} scaleUp />
+            {renderAway({ at: sep1, to: [3, 46], rot: 6, c: [0, -18], children: <>
+                {renderFlame({ x: -5.2, on: ign, off: sep1 - cutOuter, len: 28, wid: 2.3, scaleUp: true })}
+                {renderFlame({ x: 0, on: ign, off: sep1 - cut, len: 40, wid: 2.6, scaleUp: true })}
+                {renderFlame({ x: 5.2, on: ign, off: sep1 - cutOuter, len: 28, wid: 2.3, scaleUp: true })}
                 <Stage1Art />
-            </Away>
+            </> })}
         </P>
     )
 }
@@ -435,7 +435,7 @@ export function StagedDebris({ dur, sep1, sep2, fair, f1, f2, ff, off0, off1, pa
 
     /** one drifting thing: `at` its release; art-space offsets (x across, y along the nose; −y is "ahead").
      `vel` (art units / s) and `rate` (deg / s) are its steady drift and tumble, which go on the whole time it is visible — it never comes to rest. */
-    const Drift = ({ at, f, back, side, spin, rate, vel, c, fwd = 0.8, children }: {
+    const renderDrift = ({ at, f, back, side, spin, rate, vel, c, fwd = 0.8, children }: {
         at: number; f: DebrisFrame; back: number; side: number; spin: number; rate: number; vel: [number, number]; c: [number, number]; fwd?: number; children: ReactNode
     }) => {
         const push = Math.min(off0 - at, PUSH / dur)       // the first spin takes this long
@@ -484,11 +484,11 @@ export function StagedDebris({ dur, sep1, sep2, fair, f1, f2, ff, off0, off1, pa
             </g>
         )
     }
-    const Shard = ({ at, f, x, y, ax, ay, spin, i }: { at: number; f: DebrisFrame; x: number; y: number; ax: number; ay: number; spin: number; i: number }) => (
-        <Drift at={at} f={f} back={ay} side={ax} spin={spin} rate={spin * 0.06} vel={[ax * 0.09, -1.8 - (i % 3) * 0.5 + ay * 0.02]} c={[x, y]} fwd={0.85}>
+    const renderShard = ({ at, f, x, y, ax, ay, spin, i }: { at: number; f: DebrisFrame; x: number; y: number; ax: number; ay: number; spin: number; i: number }) => (
+        renderDrift({ at: at, f: f, back: ay, side: ax, spin: spin, rate: spin * 0.06, vel: [ax * 0.09, -1.8 - (i % 3) * 0.5 + ay * 0.02], c: [x, y], fwd: 0.85, children: <>
             <path transform={`translate(${x} ${y})`} d={i % 2 ? 'M-2.4 -1.2 L2.6 -1.9 L1.8 1.7 L-2.1 1.2 Z' : 'M-1.8 -2 L2 -0.8 L0.6 2.2 L-2.2 0.6 Z'}
                   fill={i % 3 === 0 ? 'var(--sc-accent)' : i % 3 === 1 ? 'var(--sc-rocket)' : 'var(--sc-panel)'} {...OUT} strokeWidth={0.9} />
-        </Drift>
+        </> })
     )
 
     const shards1 = [[-7, -36, -30, 12, 160], [7, -36, 28, 20, -210], [0, -37, 6, 34, 130], [-3, -35, -14, 30, -95]]
@@ -500,19 +500,19 @@ export function StagedDebris({ dur, sep1, sep2, fair, f1, f2, ff, off0, off1, pa
             <defs><FairClip id={`df${uid}`} /></defs>
             {part !== 'fairing' && <>
             {/* the booster, with its interstage */}
-            <Drift at={sep1} f={f1} back={16} side={3} spin={26} rate={7} vel={[1.2, -2.2]} c={[0, -18]}><Stage1Art /></Drift>
-            {shards1.map(([x, y, ax, ay, sp], i) => <Shard key={`a${i}`} at={sep1} f={f1} x={x} y={y} ax={ax} ay={ay} spin={sp} i={i} />)}
+            {renderDrift({ at: sep1, f: f1, back: 16, side: 3, spin: 26, rate: 7, vel: [1.2, -2.2], c: [0, -18], children: <><Stage1Art /></> })}
+            {shards1.map(([x, y, ax, ay, sp], i) => <Fragment key={`a${i}`}>{renderShard({ at: sep1, f: f1, x: x, y: y, ax: ax, ay: ay, spin: sp, i: i })}</Fragment>)}
             </>}
             {part !== 'stages' && <>
             {/* the fairing halves: swing wide and turn */}
-            <Drift at={fair} f={ff} back={6} side={-32} spin={-70} rate={-10} vel={[-2.4, -1.6]} c={[-3, -75]}><HalfArt side={-1} clipId={`df${uid}`} /></Drift>
-            <Drift at={fair} f={ff} back={8} side={32} spin={70} rate={11} vel={[2.4, -1.3]} c={[3, -75]}><HalfArt side={1} clipId={`df${uid}`} /></Drift>
-            {shardsF.map(([x, y, ax, ay, sp], i) => <Shard key={`f${i}`} at={fair} f={ff} x={x} y={y} ax={ax} ay={ay} spin={sp} i={i + 1} />)}
+            {renderDrift({ at: fair, f: ff, back: 6, side: -32, spin: -70, rate: -10, vel: [-2.4, -1.6], c: [-3, -75], children: <><HalfArt side={-1} clipId={`df${uid}`} /></> })}
+            {renderDrift({ at: fair, f: ff, back: 8, side: 32, spin: 70, rate: 11, vel: [2.4, -1.3], c: [3, -75], children: <><HalfArt side={1} clipId={`df${uid}`} /></> })}
+            {shardsF.map(([x, y, ax, ay, sp], i) => <Fragment key={`f${i}`}>{renderShard({ at: fair, f: ff, x: x, y: y, ax: ax, ay: ay, spin: sp, i: i + 1 })}</Fragment>)}
             </>}
             {part !== 'fairing' && <>
             {/* the middle stage */}
-            <Drift at={sep2} f={f2} back={14} side={-5} spin={-32} rate={-8} vel={[-1.4, -2.0]} c={[0, -48]}><Stage2Art /></Drift>
-            {shards2.map(([x, y, ax, ay, sp], i) => <Shard key={`b${i}`} at={sep2} f={f2} x={x} y={y} ax={ax} ay={ay} spin={sp} i={i + 2} />)}
+            {renderDrift({ at: sep2, f: f2, back: 14, side: -5, spin: -32, rate: -8, vel: [-1.4, -2.0], c: [0, -48], children: <><Stage2Art /></> })}
+            {shards2.map(([x, y, ax, ay, sp], i) => <Fragment key={`b${i}`}>{renderShard({ at: sep2, f: f2, x: x, y: y, ax: ax, ay: ay, spin: sp, i: i + 2 })}</Fragment>)}
             </>}
         </g>
     )

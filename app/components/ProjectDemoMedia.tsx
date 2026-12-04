@@ -111,7 +111,6 @@ export default function ProjectDemoMedia({ url, title }: { url?: string; title: 
           />
         ) : (
           <button type="button" className="proj-video-poster" onClick={() => { setMuted(false); setPlaying(true) }} aria-label={`Play: ${title}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             {thumbOk && (
               <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" onError={() => setThumbOk(false)} />
             )}

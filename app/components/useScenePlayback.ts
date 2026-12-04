@@ -29,7 +29,7 @@ export function useScenePlayback(ref: RefObject<Element | null>) {
     const apply = () => {
       root.classList.toggle('is-offscreen', !onScreen)
       svgs().forEach(svg => {
-        try { onScreen ? svg.unpauseAnimations() : svg.pauseAnimations() } catch { /* unsupported: CSS pause still applies */ }
+        try { if (onScreen) svg.unpauseAnimations(); else svg.pauseAnimations() } catch { /* unsupported: CSS pause still applies */ }
       })
       const dark = isDark()
       smil().forEach(el => {

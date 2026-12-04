@@ -1,7 +1,7 @@
 /** Aang in the Avatar State: lifted off the ground, upright, arms eased out and down, eyes and arrows blazing white. Nature world only. */
 import { AangLeg, AangShawl, AangSleeve, AangTunic } from './aangClothes'
-import { AV_ARROW, AV_SKIN } from './avatarPalette'
-import { F, L, Limb, P, SHADE, type PlaceProps } from './core'
+import { AV_SKIN } from './avatarPalette'
+import { F, L, P, SHADE, type PlaceProps } from './core'
 
 /** the white-blue the eyes and arrows blaze with (the glass token pushed towards white) and the soft blue of their halos */
 const LIT = 'color-mix(in srgb, var(--sc-glass) 40%, var(--sc-snow))'

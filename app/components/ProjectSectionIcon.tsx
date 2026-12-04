@@ -9,7 +9,6 @@ export type SectionKind = 'brief' | 'contribution' | 'architecture' | 'features'
 export const SECTION_KINDS: SectionKind[] = ['brief', 'contribution', 'architecture', 'features', 'challenges', 'takeaways', 'retro']
 
 const INK = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
-const PAPER = { ...INK, fill: 'var(--scene-fill)' } as const
 
 /**
  * The vignette at the corner of every project-page section heading. Each one is a round PATCH:

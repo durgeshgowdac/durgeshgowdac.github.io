@@ -67,7 +67,7 @@ export default function LogoPuzzle() {
   const [snap, setSnap] = useState(false)       // glide (true) or follow the pointer (false)
   const [front, setFront] = useState<number[]>([0, 1, 2, 3])
   const live = useRef({ pieces, solved })       // always the latest, for the undo/redo listeners below
-  live.current = { pieces, solved }
+  useEffect(() => { live.current = { pieces, solved } }, [pieces, solved])
   const saved = useRef<{ pieces: Piece[]; solved: boolean } | null>(null)   // what an undo scattered, for Ctrl+Shift+Z
 
   const scatter = () => { setSnap(true); setSolved(false); setPieces(SCATTER) }

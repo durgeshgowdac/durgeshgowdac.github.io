@@ -12,7 +12,6 @@ import { EGGS, EGGS_BY_PAGE, WORK_PROJECTS, ABOUT_HANDBOOK, ABOUT_PRESSURE, ABOU
 
 const marks: Record<string, string> = {}
 for (const id of Object.keys(MARKS)) marks[id] = renderToStaticMarkup(<WmSvg id={id as any} />)
-const placements = { work: WORK_PROJECTS, about: [...ABOUT_HANDBOOK, ABOUT_PRESSURE, ABOUT_INSPIRATION, ABOUT_SPORTS].flat(), '404': NOT_FOUND } as any
 writeFileSync(process.env.OUT_JSON || 'tools/.build/wm.json', JSON.stringify({
   marks, torch: renderToStaticMarkup(<TorchArt />), lens: renderToStaticMarkup(<LensArt />),
   eggs: EGGS, eggInfo: EGG_INFO, difficulty: EGG_DIFFICULTY, fact: EGG_FACT, byPage: EGGS_BY_PAGE,

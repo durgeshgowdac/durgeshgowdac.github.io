@@ -1,11 +1,10 @@
 /** Fire Nation & friends — Zuko (topknot-free, Book Three), Uncle Iroh (seated, tea-shop green). Nature world only; house style. */
 import type { ReactNode } from 'react'
-import { AV_BOOT, AV_HAIR, AV_SKIN, AV_TRIM, AV_YELLOW } from './avatarPalette'
+import { AV_HAIR, AV_SKIN, AV_YELLOW } from './avatarPalette'
 import { DOT, F, L, Limb, P, SHADE, type PlaceProps } from './core'
 
 /** Fire Nation red: the coral accent pulled towards dark wood, so it reads as a deep red in both themes */
 export const ZK_RED = 'color-mix(in srgb, var(--sc-accent) 74%, var(--sc-door))'
-const ZK_RED_D = 'color-mix(in srgb, var(--sc-accent) 52%, var(--sc-door))'
 const ZK_DARK = 'color-mix(in srgb, var(--sc-door) 78%, var(--sc-trunk))'
 const ZK_SCAR = 'color-mix(in srgb, var(--sc-accent) 58%, var(--scene-fill))'
 /** Iroh's Ba Sing Se tea-shop green: an olive, kept apart from Toph's brighter green */

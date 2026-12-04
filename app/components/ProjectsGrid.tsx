@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from "next/link";
 import { PROJECTS } from '@/app/lib/projects'
@@ -23,14 +23,14 @@ const FILTERS: { id: string; label: string }[] = [
   { id: 'tools',        label: 'Tools' },
 ]
 
+const subscribeNever = () => () => {}
+
 export default function ProjectsGrid() {
   const pathname = usePathname();
   const [activeFilter, setActiveFilter] = useState('all')
   const [search, setSearch] = useState('')
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false)   // false on the server, true once hydrated
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([])
-
-  useEffect(() => { setMounted(true) }, [])
 
   const visible = PROJECTS.filter(p => {
     const matchTag = activeFilter === 'all' || p.tags.includes(activeFilter)

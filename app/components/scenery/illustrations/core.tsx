@@ -9,9 +9,6 @@ export const L = {
     strokeLinejoin: 'round' as const,
 }
 
-/** the fox's coat — a pale warm tint, so the fox reads as a fox (not a white blob) in both themes */
-const FUR = 'color-mix(in srgb, var(--scene-warm) 24%, var(--scene-fill))'
-
 /** soft facet used for the shaded side of trees, mountains, rocks */
 export const SHADE = { fill: 'var(--sc-shade)', stroke: 'none' }
 

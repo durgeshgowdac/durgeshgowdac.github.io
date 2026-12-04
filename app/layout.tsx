@@ -114,6 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }}
         />
         {/* Font Awesome, self-hosted and trimmed to the icons in use (/public/fa, no third-party CDN) */}
+        {/* eslint-disable-next-line @next/next/no-css-tags -- a plain static file in /public, not a CSS module */}
         <link rel="stylesheet" href="/fa/css/icons.css" />
         {/* Content that fades in via JS stays visible when JS is off */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />

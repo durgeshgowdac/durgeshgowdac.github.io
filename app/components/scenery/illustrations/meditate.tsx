@@ -37,7 +37,6 @@ export function AangMeditate({ animate = true, dur = 10, delay = 0, ...p }: Plac
     )
     // the arrows, drawn once for the resting colour and once (in `lit`) for the glow
     const foreheadArrow = 'M-1 -48.2 V-45.6 L-2.9 -45.6 L0 -42 L2.9 -45.6 L1 -45.6 V-48.2 Z'
-    const footArrow = (sx: 1 | -1) => `M${sx * 6.5} -0.3 l-1.1 -2.3 h2.2 Z`
 
     return (
         <P {...p}>

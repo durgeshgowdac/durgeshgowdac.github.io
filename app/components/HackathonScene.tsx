@@ -3,10 +3,10 @@
 import { createContext, useContext, useId, type ReactNode } from 'react'
 import { BubbleShape } from '@/app/components/scenery/bubbleKit'
 import {
-    Aang, AangMeditate, MeditationRock, AangAvatarState, CabbageMerchant, Cabbage, StallPosts, StallRoof, StallBed, StallLegs, StallShafts, StallWheel, HEAP, Sokka, Toph, Katara, Zuko, Iroh, Momo, Glider, Cloud, Bird, Sun, Stars, Nebula, Sparkle, Crater, Firefly, Dipper, Mabel, Stan, Soos, Ford, BillCipher, UniversePortal, Console, MysteryShack, GfGnome, GfMushroom, GfEye, gfScale, GfForest, GfLamp, GfBoulder, GfGrass, GfMist, PORTAL_CY, PORTAL_GLYPHS,
-    L, F, GLOW, WARM,
+    Aang, AangMeditate, MeditationRock, AangAvatarState, CabbageMerchant, Cabbage, StallPosts, StallRoof, StallBed, StallLegs, StallShafts, StallWheel, HEAP, Sokka, Toph, Katara, Zuko, Iroh, Momo, Glider, Cloud, Bird, Stars, Nebula, Sparkle, Crater, Firefly, Dipper, Mabel, Stan, Soos, Ford, BillCipher, UniversePortal, Console, MysteryShack, GfGnome, GfMushroom, GfEye, gfScale, GfForest, GfLamp, GfGrass, GfMist, PORTAL_CY, PORTAL_GLYPHS,
+    L, F, GLOW,
 } from '@/app/components/scenery/illustrations'
-import { SHADE, Halo } from '@/app/components/scenery/illustrations/core'
+import { Halo } from '@/app/components/scenery/illustrations/core'
 import { AV_YELLOW, AV_BOOT, AV_TRIM } from '@/app/components/scenery/illustrations/avatarPalette'
 
 /**
@@ -168,7 +168,6 @@ const WATER = 'color-mix(in srgb, var(--sc-panel) 80%, var(--sc-glass))'
 const LIT = 'color-mix(in srgb, var(--sc-glass) 55%, var(--sc-snow))'
 const BLUEPRINT = 'color-mix(in srgb, var(--sc-panel) 52%, var(--scene-fill))'
 const STONE = 'color-mix(in srgb, var(--sc-line) 14%, var(--sc-cloud))'
-const SOIL = 'color-mix(in srgb, var(--sc-trunk) 78%, var(--sc-mid))'
 const FLAME = 'var(--sc-flame)'
 const FOREHEAD = 'M-1 -48.2 V-45.6 L-2.9 -45.6 L0 -42 L2.9 -45.6 L1 -45.6 V-48.2 Z'
 
@@ -575,7 +574,7 @@ function plan(R: Ring, th0: number, H: [number, number], c1: [number, number], k
     const headEnd = t0 + (lr + ll) / STREAM_V
     return { d, lr, ll, t0, headEnd, tailEnd: headEnd, ring: R }
 }
-const STREAM_V = 250, TAIL_X = 2.4       // px a second along the stream; how much faster the rope is drawn back than it ran out
+const STREAM_V = 250       // px a second along the stream
 /** fire first, then water (as in the show, where the fire ring comes before the water ring); each enters its ring where the ring's two halves meet or just behind him */
 const FIRE_S = plan(FIRE_R, Math.PI, ZUK_UP, [r2(ZUK_UP[0] + 20), r2(ZUK_UP[1] - 46)], 58, 22.3)
 const WATER_S = plan(WATER_R, Math.PI, KAT_UP, [r2(KAT_UP[0] + 26), r2(KAT_UP[1] - 78)], 70, 22.45)
@@ -1249,7 +1248,7 @@ function Stall({ glow }: { glow: string }) {
     const roof = fall(T + 0.1, -12, -26, 40)
     const bedL = fall(T + 0.18, -34, -36, 13), bedM = fall(T + 0.12, 0, -8, 12), bedR = fall(T + 0.2, 30, -42, 13)
     const wheel = wheelRoll(T + 0.08)
-    const post = (side: 1 | -1) => fall(T + 0.34, 0, 0, 26 - 0)    // each post falls from its pivot to the ground while it topples outward
+    const post = (_side: 1 | -1) => fall(T + 0.34, 0, 0, 26 - 0)    // each post falls from its pivot to the ground while it topples outward
     const shards = Array.from({ length: 9 }, (_, i) => ({ i, f: fall(T + 0.14 + 0.02 * i, (hash(i, 1) - 0.5) * 110, -50 - hash(i, 2) * 90, 70 - 2 - hash(i, 3) * 2), x0: -42 + i * 10.5, rot: (hash(i, 4) - 0.5) * 540 }))
     const planks = Array.from({ length: 6 }, (_, i) => ({ i, f: fall(T + 0.16 + 0.03 * i, (hash(i, 5) - 0.5) * 120, -30 - hash(i, 6) * 80, 24 - hash(i, 7) * 3), x0: -30 + i * 12, rot: (hash(i, 8) - 0.5) * 360 }))
     const place = (f: Fall, rest: [number, number] = [0, 0]) => wreck(rest, f.pts.map(([t, dx, dy]) => [t, r2(rest[0] + dx), r2(rest[1] + dy)]))

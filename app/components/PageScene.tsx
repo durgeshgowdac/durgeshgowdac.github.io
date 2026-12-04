@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useScenePlayback } from '@/app/components/useScenePlayback'
+import { useReducedMotion } from '@/app/components/useReducedMotion'
 import { ridgeFn } from '@/app/components/scenery/ridge'
 import AvatarParty from '@/app/components/scenery/AvatarParty'
 import AppaFlight from '@/app/components/AppaFlight'
@@ -91,9 +92,6 @@ function GroundFront({ hero = false }: { hero?: boolean }) {
             <path d={hero ? HERO_NEAR : NEAR} {...L} strokeWidth={1.1} opacity={0.5} />
         </>
     )
-}
-function Ground() {
-    return (<><GroundBack /><GroundFront /></>)
 }
 
 /* The reference's neural-net constellation (glowing nodes + dashed links) */
@@ -616,18 +614,6 @@ const n1 = (n: number) => Math.round(n * 10) / 10
    dotted line DRAWN for the whole trip, from the pad to the surface. */
 const TRAJ_CURVE = `C${PAD.x} ${PAD_CLIMB_TOP - 58}, 186 ${PAD_CLIMB_TOP - 96}, 228 ${PAD_CLIMB_TOP - 122} C270 ${PAD_CLIMB_TOP - 148}, ${n1(TOUCH[0] - 63 * HU[0])} ${n1(TOUCH[1] - 63 * HU[1])}, ${n1(TOUCH[0])} ${n1(TOUCH[1])}`
 const TRAJ = `M${PAD.x} ${Math.round(PAD.y - 4)} L${PAD.x} ${PAD_CLIMB_TOP} ${TRAJ_CURVE} L${n1(LANDING[0])} ${n1(LANDING[1])}`
-
-function useReducedMotion() {
-    const [reduce, setReduce] = useState(false)
-    useEffect(() => {
-        const m = window.matchMedia('(prefers-reduced-motion: reduce)')
-        setReduce(m.matches)
-        const on = () => setReduce(m.matches)
-        m.addEventListener('change', on)
-        return () => m.removeEventListener('change', on)
-    }, [])
-    return reduce
-}
 
 /** what Harry says to Hedwig, wherever the pair flies: two separate bubbles, one after the other */
 const HP_LINE = [['To the skies, Hedwig.'], ['Lead the way, girl!']]

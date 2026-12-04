@@ -72,7 +72,7 @@ const appaLeg = (x: number) => shag([[x - 9.6, -34], [x - 9.6, -27], [x - 10.2, 
 const HEAD_S = 1.14
 const toHeadWorld = (q: Pt): Pt => [66 + (q[0] - 66) * HEAD_S, -48 + (q[1] + 48) * HEAD_S]
 
-/** a furry-edged ribbon: the same shape as `taper`, but its outline is a loop of small tufts, so the marking's edge reads as fur, not a vector line */
+/** a furry-edged ribbon: a tapered shape whose outline is a loop of small tufts, so the marking's edge reads as fur, not a vector line */
 function taperFur(segs: Seg[], keys: [number, number][], bump = 1): string {
     const { A, B } = taperOutline(segs, keys)
     const parse = (t: string): Pt => { const [x, y] = t.split(' ').map(Number); return [x, y] }
@@ -108,11 +108,6 @@ function taperOutline(segs: Seg[], keys: [number, number][], cutX?: number): { A
     const k = cutX === undefined ? 0 : Math.max(1, P_.findIndex(q => q[0] >= cutX))
     return { A, B, k }
 }
-const outline = (A: string[], B: string[]) => `M${A.join(' L')} L${[...B].reverse().join(' L')} Z`
-function taper(segs: Seg[], keys: [number, number][]): string {
-    const { A, B } = taperOutline(segs, keys)
-    return outline(A, B)
-}
 /** the marking pieces `ds` in the soft tan of the show's arrow (low contrast against the cream coat). The pieces of one part are drawn as ONE shape: their halos
  *  share a single group opacity, so where they overlap (spine + flank wedges, neck + shaft) there is no darker seam. */
 const AV_MARK = 'color-mix(in srgb, var(--sc-trunk) 40%, var(--sc-rocket))'
@@ -133,7 +128,7 @@ const markingSet = (ds: string[]) => (
  *  children as `tailAnim`. `children` are riders for the saddle: draw them standing on y = −64 between x = −20 and 20; a near-side
  *  wall is then drawn in front of them so they sit INSIDE it. `reins` (a point in Appa's units, e.g. the driver's hand) adds a
  *  harness tied straight to his horns (rope coiled round the base of each, the two wraps tied together, a rope from the near horn back to the saddle) and reins from the front horn's wrap to the point. */
-export function Appa({ swish = false, saddle = true, seamless = false, tailAnim, reins, children, ...p }: PlaceProps & { swish?: boolean; saddle?: boolean; seamless?: boolean; tailAnim?: ReactNode; reins?: [number, number]; children?: ReactNode }) {
+export function Appa({ swish = false, saddle = true, seamless: _seamless = false, tailAnim, reins, children, ...p }: PlaceProps & { swish?: boolean; saddle?: boolean; seamless?: boolean; tailAnim?: ReactNode; reins?: [number, number]; children?: ReactNode }) {
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')   // unique clip ids (several Appas can be on a page)
     const leg = (x: number, far: boolean) => {
         const fill = far ? AV_FUR_D : AV_FUR

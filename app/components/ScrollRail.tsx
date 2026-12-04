@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { Hiker, Rocket } from '@/app/components/scenery/illustrations'
 
@@ -26,19 +26,21 @@ type Stop = { top: number; n: string; nature: string; space: string }
  *  is drawn above the first dot or below the last. */
 const RAIL_INSET = 20
 
+const WIDE_QUERY = '(min-width: 1100px)'
+const NO_STOPS: Stop[] = []
+function subscribeWide(onChange: () => void) {
+  const mq = window.matchMedia(WIDE_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
 export default function ScrollRail() {
   const pathname = usePathname()
-  const [stops, setStops] = useState<Stop[]>([])
+  const [measured, setStops] = useState<Stop[]>([])
   const [active, setActive] = useState(0)
   // The rail is display:none below 1100px, so don't run the scroll/rAF/measure machinery there.
-  const [wide, setWide] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1100px)')
-    const on = () => setWide(mq.matches)
-    on()
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE_QUERY).matches, () => false)
+  const stops = wide ? measured : NO_STOPS
 
   const railRef = useRef<HTMLElement>(null)
   const fillRef = useRef<HTMLDivElement>(null)
@@ -46,7 +48,7 @@ export default function ScrollRail() {
   const remeasure = useRef<(() => void) | null>(null)
 
   useEffect(() => {
-    if (!wide) { setStops(prev => (prev.length ? [] : prev)); return }
+    if (!wide) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
     let target = 0          // where the page really is (0..1)

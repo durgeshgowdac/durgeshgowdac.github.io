@@ -51,7 +51,9 @@ export type CastEntry = {
   /** height at s = 1, in the library's units (feet at 0) */
   height: number
   /** the form to draw; `poses` lists the alternatives */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the forms take different prop sets; each is rendered with its own
   Form: ComponentType<any>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- as above
   poses: Record<string, ComponentType<any>>
   note: string
 }

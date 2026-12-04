@@ -79,10 +79,15 @@ function Pit({ x, y, w, o = 1 }: { x: number; y: number; w: number; o?: number }
     )
 }
 
+/** a small deterministic random-number generator (a linear congruential one): the same seed always gives the same run */
+function lcg(seed: number) {
+    let t = seed
+    return () => ((t = (Math.imul(t, 1664525) + 1013904223) >>> 0) / 4294967296)
+}
+
 /** deterministic regolith speckle: short dashes and dots scattered over a band of ground */
 function Speckle({ y0, y1, n, seed }: { y0: number; y1: number; n: number; seed: number }) {
-    let t = seed
-    const rnd = () => ((t = (Math.imul(t, 1664525) + 1013904223) >>> 0) / 4294967296)
+    const rnd = lcg(seed)
     const bits = Array.from({ length: n }, () => {
         const x = Math.round(rnd() * 780), y = Math.round((y0 + rnd() * (y1 - y0)) * 10) / 10, w = 1 + Math.round(rnd() * 20) / 10, dash = rnd() > 0.45
         return dash ? `M${x} ${y} h${w}` : `M${x} ${y} h0.1`

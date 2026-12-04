@@ -46,8 +46,9 @@ export function useFlightFrames(
     key: string,
 ): Frame[] | null {
     const [frames, setFrames] = useState<Frame[] | null>(null)
+    const active = path !== '' && secs.length > 0
     useEffect(() => {
-        if (!path || secs.length === 0) { setFrames(null); return }
+        if (!active) return
         try {
             const ns = 'http://www.w3.org/2000/svg'
             const svg = document.createElementNS(ns, 'svg')
@@ -72,11 +73,12 @@ export function useFlightFrames(
                 }
             })
             document.body.removeChild(svg)
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- the path can only be measured in the browser, once mounted; that is the point of this effect
             setFrames(out)
         } catch {
             setFrames(null)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [path, key])
-    return frames
+    return active ? frames : null
 }

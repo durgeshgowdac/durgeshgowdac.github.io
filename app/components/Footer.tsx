@@ -1,12 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // The static HTML carries the year of the build; the effect swaps in the visitor's current year, so the footer never goes stale.
 const BUILD_YEAR = new Date().getFullYear();
+const currentYear = () => new Date().getFullYear();
+const subscribeNever = () => () => {};   // the year never pushes updates; the snapshot is simply read on the client
 
 function Footer() {
-    const [year, setYear] = useState(BUILD_YEAR);
-    useEffect(() => { setYear(new Date().getFullYear()); }, []);
+    const year = useSyncExternalStore(subscribeNever, currentYear, () => BUILD_YEAR);
 
     return (
         <footer className="footer">
